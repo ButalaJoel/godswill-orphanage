@@ -128,7 +128,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(0.95); } 45% { transform: scale(1.12); } }
 
 /* ---------------------------------------------------------------- forms */
-.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; align-content: start; }
 .field > span, .field > label { font-weight: 600; font-size: 0.95rem; }
 .field small { color: var(--ink-soft); font-size: 0.85rem; }
 .input, .field input, .field select, .field textarea {
@@ -142,7 +142,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; margin-bottom: 14px; }
 .check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--teal); flex: none; }
-.form-row { display: grid; gap: 0 16px; grid-template-columns: 1fr 1fr; }
+.form-row { display: grid; gap: 0 16px; grid-template-columns: 1fr 1fr; align-items: start; }
 @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
 .notice { padding: 14px 16px; border-radius: var(--r-sm); background: var(--mist); border-left: 4px solid var(--teal); margin-bottom: 16px; }
 .notice--ok { background: var(--leaf-100); border-color: var(--leaf); }
