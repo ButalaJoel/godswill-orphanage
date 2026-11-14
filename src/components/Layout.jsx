@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { SITE } from '../config/site.js'
@@ -49,6 +50,8 @@ function Announcement() {
 function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [top, setTop] = useState(0)
+  const headerRef = useRef(null)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -58,11 +61,15 @@ function Header() {
   }, [])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    // The menu sits just below the header (which may be lower when the announcement bar shows).
+    if (open && headerRef.current) setTop(Math.max(0, headerRef.current.getBoundingClientRect().bottom))
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    if (open) window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
   }, [open])
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="wrap site-header__in">
         <Link to="/" className="brand" aria-label="The Legacy of Love Global Foundation — home">
           <img src="/images/mark.png" alt="" width="52" height="50" />
@@ -84,14 +91,18 @@ function Header() {
           </button>
         </div>
       </div>
-      <div id="drawer" className={`drawer ${open ? 'is-open' : ''}`} hidden={!open}>
-        <nav aria-label="Mobile">
-          {NAV.map((n) => <NavLink key={n.to} to={n.to}>{n.label}</NavLink>)}
-          <NavLink to="/contact">Contact</NavLink>
-        </nav>
-        <GiveButton size="lg" className="btn--block">Donate now</GiveButton>
-        <a className="drawer__call" href={SITE.contact.phoneHref}><Phone size={18} /> {SITE.contact.phone}</a>
-      </div>
+      {/* Rendered outside the header: the header's blur effect would otherwise squeeze the menu to the header's height. */}
+      {createPortal(
+        <div id="drawer" className={`drawer ${open ? 'is-open' : ''}`} hidden={!open} style={{ top }}>
+          <nav aria-label="Mobile">
+            {NAV.map((n) => <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</NavLink>)}
+            <NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink>
+          </nav>
+          <GiveButton size="lg" className="btn--block" onClick={() => setOpen(false)}>Donate now</GiveButton>
+          <a className="drawer__call" href={SITE.contact.phoneHref}><Phone size={18} /> {SITE.contact.phone}</a>
+        </div>,
+        document.body,
+      )}
     </header>
   )
 }

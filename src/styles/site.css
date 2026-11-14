@@ -29,7 +29,8 @@
   .nav { display: none; }
   .header-actions { margin-left: auto; }
   .menu-btn { display: grid; }
-  .drawer { display: flex; flex-direction: column; gap: 18px; position: fixed; inset: var(--header-h) 0 0 0; background: #fff; padding: 20px var(--gutter) 40px; overflow-y: auto; transform: translateY(-8px); opacity: 0; transition: opacity 0.2s, transform 0.25s var(--ease); }
+  .drawer { display: flex; flex-direction: column; gap: 18px; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; z-index: 49; background: #fff; padding: 12px var(--gutter) calc(32px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); transform: translateY(-8px); opacity: 0; transition: opacity 0.2s, transform 0.25s var(--ease); }
+  .drawer[hidden] { display: none; }
   .drawer.is-open { opacity: 1; transform: none; }
   .drawer nav { display: grid; }
   .drawer nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; }
