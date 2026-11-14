@@ -65,7 +65,7 @@ export function Messages({ onChange }) {
                   </div>
                 </header>
                 <div className="inbox__contact">
-                  {open.email && <a className="btn btn--sm" href={`mailto:${open.email}?subject=${encodeURIComponent('Re: your message to God’s Will Orphanage')}`}><Mail size={15} /> Reply by email</a>}
+                  {open.email && <a className="btn btn--sm" href={`mailto:${open.email}?subject=${encodeURIComponent('Re: your message to The Legacy of Love Global Foundation')}`}><Mail size={15} /> Reply by email</a>}
                   {open.phone && <a className="btn btn--sm btn--ghost" href={`tel:${open.phone}`}><Phone size={15} /> {open.phone}</a>}
                   {open.phone && <a className="btn btn--sm btn--ghost" href={`https://wa.me/${open.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>}
                 </div>

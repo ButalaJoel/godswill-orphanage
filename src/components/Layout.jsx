@@ -64,11 +64,11 @@ function Header() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="wrap site-header__in">
-        <Link to="/" className="brand" aria-label="God's Will Orphanage — home">
-          <img src="/images/mark.png" alt="" width="46" height="49" />
+        <Link to="/" className="brand" aria-label="The Legacy of Love Global Foundation — home">
+          <img src="/images/mark.png" alt="" width="52" height="50" />
           <span className="brand__text">
-            <strong>God’s Will</strong>
-            <small>Orphanage &amp; Charity</small>
+            <strong>Legacy of Love</strong>
+            <small>Global Foundation</small>
           </span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -114,10 +114,11 @@ function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-col footer-col--brand">
           <Link to="/" className="brand brand--light">
-            <img src="/images/mark.png" alt="" width="46" height="49" />
-            <span className="brand__text"><strong>God’s Will</strong><small>Orphanage &amp; Charity</small></span>
+            <img src="/images/mark.png" alt="" width="52" height="50" />
+            <span className="brand__text"><strong>Legacy of Love</strong><small>Global Foundation</small></span>
           </Link>
-          <p>A Christian charity caring for orphans and vulnerable children in {SITE.location}, since {SITE.founded}.</p>
+          <p className="footer-slogan">{SITE.slogan}</p>
+          <p>Caring for orphans and vulnerable children in {SITE.location}, since {SITE.founded}.</p>
         </div>
         <div className="footer-col">
           <h3>Explore</h3>

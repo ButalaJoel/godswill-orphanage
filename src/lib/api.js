@@ -2,6 +2,7 @@
 // otherwise runs in "demo mode" with seed content, saving changes in this browser only.
 import { createClient } from '@supabase/supabase-js'
 import * as seed from '../data/seed.js'
+import { usdValue } from '../config/site.js'
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -76,16 +77,16 @@ export async function updateSettings(patch) {
 }
 
 /* ------------------------------------------------------------------ campaigns */
-function withProgress(c, donations) {
+function withProgress(c, donations, rate) {
   const fromGifts = donations
     .filter((d) => d.campaign_id === c.id && d.status === 'completed')
-    .reduce((s, d) => s + Number(d.amount || 0), 0)
+    .reduce((s, d) => s + usdValue(d, rate), 0)
   return { ...c, raised: Number(c.raised_amount || 0) + fromGifts }
 }
 export async function listCampaigns({ all = false } = {}) {
   if (isDemo) {
     const db = load()
-    return delay(db.campaigns.filter((c) => all || c.active).map((c) => withProgress(c, db.donations)))
+    return delay(db.campaigns.filter((c) => all || c.active).map((c) => withProgress(c, db.donations, db.settings.usd_to_ugx)))
   }
   let q = supabase.from('campaigns_with_progress').select('*').order('featured', { ascending: false }).order('created_at')
   if (!all) q = q.eq('active', true)
@@ -170,18 +171,27 @@ export async function recordDonation(d) {
   if (error) throw new Error(error.message)
   return row
 }
-export async function capturePayPalOrder(orderId, meta) {
-  if (isDemo) return recordDonation({ ...meta, status: 'completed', provider_ref: orderId, method: 'paypal' })
-  const { data, error } = await supabase.functions.invoke('paypal', { body: { action: 'capture', orderId, meta } })
-  if (error) throw new Error(error.message)
-  return data
+/* Server functions in /api (Vercel). In local dev or before they're configured they answer with
+   HTML or 501, and the donate page falls back to what it can do without them. */
+async function callApi(path, payload) {
+  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  const isJson = (r.headers.get('content-type') || '').includes('application/json')
+  const j = isJson ? await r.json() : {}
+  if (!r.ok || !isJson) throw new Error(j.error || 'The payment service is not available right now. Try again or choose another way to give.')
+  return j
 }
-export async function createPayPalOrder(meta) {
-  if (isDemo) return null
-  const { data, error } = await supabase.functions.invoke('paypal', { body: { action: 'create', meta } })
-  if (error) throw new Error(error.message)
-  return data?.id
+export const paypalApi = (action, payload) => callApi('/api/paypal', { action, ...payload })
+export const momoApi = (action, payload) => callApi('/api/momo', { action, ...payload })
+let healthCache
+export async function getPaymentHealth() {
+  if (healthCache) return healthCache
+  try {
+    const r = await fetch('/api/health', { headers: { Accept: 'application/json' } })
+    healthCache = (r.headers.get('content-type') || '').includes('application/json') ? await r.json() : {}
+  } catch { healthCache = {} }
+  return healthCache
 }
+
 export async function listDonations() {
   if (isDemo) return delay(load().donations)
   return unwrap(await supabase.from('donations').select('*').order('created_at', { ascending: false }))

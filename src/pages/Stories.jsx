@@ -9,14 +9,14 @@ import { ShareButtons } from './Campaign.jsx'
 import NotFound from './NotFound.jsx'
 
 export function Stories() {
-  useDocumentTitle('Stories', 'News and stories from God’s Will Orphanage in Kiboga, Uganda.')
+  useDocumentTitle('Stories', 'News and stories from The Legacy of Love Global Foundation in Kiboga, Uganda.')
   const { data, loading, error } = useAsync(() => listStories(), [])
   const [cat, setCat] = useState('All')
   const cats = useMemo(() => ['All', ...new Set((data || []).map((s) => s.category).filter(Boolean))], [data])
   const shown = (data || []).filter((s) => cat === 'All' || s.category === cat)
   return (
     <>
-      <PageHero title="Stories from the home" intro="News, milestones and everyday moments from the children and team at God’s Will." />
+      <PageHero title="Stories from the home" intro="News, milestones and everyday moments from the children and team at Legacy of Love." />
       <section className="section">
         <div className="wrap">
           <ErrorNote error={error} />
@@ -59,7 +59,7 @@ export function Story() {
           {Array.isArray(s.gallery) && s.gallery.length > 0 && <StoryGallery images={s.gallery} />}
           <aside className="article__give">
             <h2>Help write the next chapter</h2>
-            <p>Your gift keeps children at God’s Will fed, healthy and in school.</p>
+            <p>Your gift keeps children at Legacy of Love fed, healthy and in school.</p>
             <GiveButton size="lg">Donate</GiveButton>
           </aside>
           <ShareButtons title={s.title} text={s.title} />
@@ -89,7 +89,7 @@ function StoryGallery({ images }) {
 }
 
 export function Gallery() {
-  useDocumentTitle('Gallery', 'Photos of the children, team and programmes at God’s Will Orphanage.')
+  useDocumentTitle('Gallery', 'Photos of the children, team and programmes at The Legacy of Love Global Foundation.')
   const { data, loading, error } = useAsync(() => listGallery(), [])
   const [cat, setCat] = useState('All')
   const [idx, setIdx] = useState(null)
@@ -97,7 +97,7 @@ export function Gallery() {
   const shown = (data || []).filter((g) => cat === 'All' || g.category === cat)
   return (
     <>
-      <PageHero title="Life at God’s Will" intro="Meals, lessons, celebrations and the first cows of our dairy herd." />
+      <PageHero title="Life at Legacy of Love" intro="Meals, lessons, celebrations and the first cows of our dairy herd." />
       <section className="section">
         <div className="wrap">
           <ErrorNote error={error} />

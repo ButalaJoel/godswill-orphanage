@@ -90,7 +90,7 @@ export default function Campaign() {
             )}
             <Faq items={c.faqs} />
             <h2 className="share-title">Share this appeal</h2>
-            <ShareButtons title={c.title} text={`${c.title} — help God’s Will Orphanage in Kiboga, Uganda.`} />
+            <ShareButtons title={c.title} text={`${c.title} — help The Legacy of Love Global Foundation in Kiboga, Uganda.`} />
           </div>
           {c.image && <img className="campaign-body__photo" src={c.image} alt="" loading="lazy" />}
         </div>

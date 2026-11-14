@@ -1,6 +1,11 @@
 {
-  "rewrites": [{ "source": "/((?!images/|assets/|favicon).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!api/|images/|brand/|assets/|favicon|apple-touch-icon|robots.txt|sitemap.xml).*)", "destination": "/index.html" }],
   "headers": [
-    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(self \"https://www.paypal.com\")" }
+    ] }
   ]
 }

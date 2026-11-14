@@ -40,7 +40,7 @@ export default function Programmes() {
 }
 
 export function Campaigns() {
-  useDocumentTitle('Appeals', 'Current fundraising appeals at God’s Will Orphanage.')
+  useDocumentTitle('Appeals', 'Current fundraising appeals at The Legacy of Love Global Foundation.')
   const { data, loading, error } = useAsync(() => listCampaigns(), [])
   return (
     <>

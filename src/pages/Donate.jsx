@@ -1,22 +1,24 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js'
-import { Lock, Smartphone, Landmark, CreditCard, Heart, ShieldCheck } from 'lucide-react'
+import { Lock, Smartphone, Landmark, CreditCard, Heart, ShieldCheck, Wallet } from 'lucide-react'
 import { AmountPicker, ImpactLine } from '../components/Giving.jsx'
-import { listCampaigns, recordDonation, capturePayPalOrder, createPayPalOrder, isDemo } from '../lib/api.js'
+import PayPalPanel from '../components/payments/PayPalPanel.jsx'
+import MomoPanel from '../components/payments/MomoPanel.jsx'
+import { listCampaigns, recordDonation, getPaymentHealth } from '../lib/api.js'
 import { useAsync, useDocumentTitle, useSettings } from '../lib/hooks.jsx'
 import { SITE, money } from '../config/site.js'
 import { ShareButtons } from './Campaign.jsx'
 
 const METHODS = [
-  { id: 'paypal', label: 'PayPal or card', icon: CreditCard },
+  { id: 'card', label: 'Debit or credit card', icon: CreditCard },
+  { id: 'paypal', label: 'PayPal', icon: Wallet },
   { id: 'momo', label: 'Mobile Money', icon: Smartphone },
   { id: 'bank', label: 'Bank transfer', icon: Landmark },
 ]
 
 export default function Donate() {
-  useDocumentTitle('Donate', 'Give to God’s Will Orphanage in Kiboga, Uganda — once or monthly, with PayPal or card.')
+  useDocumentTitle('Donate', 'Give to The Legacy of Love Global Foundation in Kiboga, Uganda — once or monthly, with PayPal or card.')
   const [params] = useSearchParams()
   const nav = useNavigate()
   const { settings } = useSettings()
@@ -29,7 +31,9 @@ export default function Donate() {
   const childId = params.get('child') || null
 
   const [donor, setDonor] = useState({ name: '', email: '', message: '', anonymous: false, updates: true })
-  const [method, setMethod] = useState('paypal')
+  // Open on Card once PayPal is connected; until then PayPal (the PayPal.me link) is the quickest way to give.
+  const [method, setMethod] = useState(SITE.payments.paypalClientId ? 'card' : 'paypal')
+  const health = useAsync(getPaymentHealth, [])
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -46,22 +50,8 @@ export default function Donate() {
   }), [amount, frequency, campaign, designation, childId, donor])
 
   const thanks = (extra = {}) => {
-    const q = new URLSearchParams({ amount: String(amount), frequency, purpose, ...extra })
+    const q = new URLSearchParams({ amount: String(amount), frequency: extra.currency === 'UGX' ? 'once' : frequency, purpose, ...extra })
     nav(`/donate/thank-you?${q}`)
-  }
-
-  // Monthly PayPal subscriptions need a plan ID per amount (Dashboard → Settings → PayPal plans)
-  const planId = settings?.paypal_plans?.[String(amount)] || null
-  const clientId = SITE.payments.paypalClientId
-
-  async function payWithLink() {
-    if (!detailsOk) return setErr('Add your name and a valid email first.')
-    setBusy(true); setErr('')
-    try {
-      await recordDonation({ ...meta, method: 'paypal_link', status: 'pending' })
-      window.open(`${SITE.payments.paypalMe}/${amount}USD`, '_blank', 'noopener')
-      thanks({ pending: '1' })
-    } catch (x) { setErr(x.message) } finally { setBusy(false) }
   }
 
   async function pledgeOffline(kind) {
@@ -78,13 +68,14 @@ export default function Donate() {
   return (
     <div className="donate">
       <div className="donate__side">
-        <img src="/images/happy-faces.webp" alt="Children smiling at God’s Will" />
+        <img src="/images/happy-faces.webp" alt="Children smiling at Legacy of Love" />
         <div className="donate__side-text">
           <p className="donate__quote">“Giving life to those who will give love to others.”</p>
           <ul className="donate__trust">
-            <li><ShieldCheck size={18} /> Secure payments through PayPal</li>
+            <li><ShieldCheck size={18} /> Card and PayPal payments secured by PayPal</li>
             <li><Heart size={18} /> Every gift goes to the children’s care</li>
-            <li><Lock size={18} /> We never see or store card details</li>
+            <li><Lock size={18} /> We never see or store your card details</li>
+            <li><Smartphone size={18} /> MTN MoMo and Airtel Money welcome</li>
           </ul>
         </div>
       </div>
@@ -132,77 +123,15 @@ export default function Donate() {
 
           {err && <div className="notice notice--err" role="alert">{err}</div>}
 
-          {method === 'paypal' && (
-            <div className="pay-panel">
-              {!detailsOk && <p className="notice notice--warn">Add your name and email above to continue.</p>}
-              {clientId && (frequency === 'once' || planId) ? (
-                <div className={detailsOk ? '' : 'is-locked'} aria-disabled={!detailsOk}>
-                  <PayPalScriptProvider options={{ clientId, currency: 'USD', components: 'buttons', ...(frequency === 'monthly' ? { vault: true, intent: 'subscription' } : { intent: 'capture' }) }}>
-                    {frequency === 'monthly' ? (
-                      <PayPalButtons
-                        style={{ shape: 'pill', label: 'subscribe', height: 50 }}
-                        disabled={!detailsOk}
-                        forceReRender={[amount, planId]}
-                        createSubscription={(_, actions) => actions.subscription.create({ plan_id: planId, custom_id: meta.donor_email })}
-                        onApprove={async (data) => {
-                          try { await recordDonation({ ...meta, method: 'paypal_subscription', provider_ref: data.subscriptionID, status: 'pending' }) } catch { /* recorded by webhook */ }
-                          thanks()
-                        }}
-                        onError={() => setErr('PayPal could not complete the payment. Try again or choose another method.')}
-                      />
-                    ) : (
-                      <PayPalButtons
-                        style={{ shape: 'pill', label: 'donate', height: 50 }}
-                        disabled={!detailsOk}
-                        forceReRender={[amount, meta.campaign_id, meta.donor_email]}
-                        createOrder={async (_, actions) => {
-                          if (!isDemo) return createPayPalOrder(meta)
-                          return actions.order.create({ purchase_units: [{ amount: { currency_code: 'USD', value: String(amount) }, description: `Gift to God's Will Orphanage — ${purpose}` }] })
-                        }}
-                        onApprove={async (data, actions) => {
-                          try {
-                            if (isDemo) await actions.order.capture()
-                            await capturePayPalOrder(data.orderID, meta)
-                            thanks()
-                          } catch (x) { setErr(x.message || 'Payment was approved but not confirmed. Please contact us.') }
-                        }}
-                        onError={() => setErr('PayPal could not complete the payment. Try again or choose another method.')}
-                      />
-                    )}
-                  </PayPalScriptProvider>
-                </div>
-              ) : (
-                <>
-                  <p>{frequency === 'monthly'
-                    ? 'You’ll make your first gift on PayPal. We’ll email you to set up your monthly giving.'
-                    : 'You’ll finish your gift securely on PayPal. You can pay with a PayPal account or a card.'}</p>
-                  <button className="btn btn--give btn--lg btn--block" onClick={payWithLink} disabled={busy || !detailsOk}>
-                    <Heart className="heart" size={22} fill="currentColor" aria-hidden="true" />
-                    {busy ? 'Opening PayPal…' : `Give ${money(amount)} with PayPal`}
-                  </button>
-                </>
-              )}
-            </div>
+          {(method === 'card' || method === 'paypal') && (
+            <PayPalPanel
+              key={method} source={method} amount={amount} frequency={frequency} meta={meta} detailsOk={detailsOk}
+              health={health.data} settings={settings} onDone={thanks} onError={setErr}
+            />
           )}
 
           {method === 'momo' && (
-            <div className="pay-panel">
-              {SITE.payments.mobileMoneyEnabled ? (
-                <p>Mobile Money checkout is enabled. {/* gateway integration point — see README */}</p>
-              ) : settings?.mobile_money_numbers ? (
-                <>
-                  <p>Send your gift by MTN Mobile Money or Airtel Money to:</p>
-                  <pre className="pay-details">{settings.mobile_money_numbers}</pre>
-                  <p className="muted">Then tap below so we can match your payment and thank you.</p>
-                  <button className="btn btn--give btn--lg btn--block" onClick={() => pledgeOffline('mobile_money')} disabled={busy || !detailsOk}>I’ve sent my gift</button>
-                </>
-              ) : (
-                <>
-                  <p><strong>Instant Mobile Money checkout is coming soon.</strong> To give by MTN MoMo or Airtel Money today, call or WhatsApp us on <a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a> and we’ll guide you.</p>
-                  <a className="btn btn--ghost" href={`https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(`Hello, I would like to give ${money(amount)} by Mobile Money to God's Will Orphanage.`)}`} target="_blank" rel="noreferrer">Message us on WhatsApp</a>
-                </>
-              )}
-            </div>
+            <MomoPanel amountUsd={amount} frequency={frequency} meta={meta} detailsOk={detailsOk} health={health.data} settings={settings} onDone={thanks} onError={setErr} />
           )}
 
           {method === 'bank' && (
@@ -211,10 +140,11 @@ export default function Donate() {
                 <>
                   <p>Transfer your gift to:</p>
                   <pre className="pay-details">{settings.bank_details}</pre>
+                  <p className="muted">Use your name as the payment reference, then let us know below so we can thank you.</p>
                   <button className="btn btn--give btn--lg btn--block" onClick={() => pledgeOffline('bank')} disabled={busy || !detailsOk}>I’ve made my transfer</button>
                 </>
               ) : (
-                <p>For bank transfers, email <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a> or call <a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a> and we’ll send our account details.</p>
+                <p>For bank transfers, email <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a> or call <a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a> and we’ll send our account details. To pay by card now, choose “Debit or credit card”.</p>
               )}
             </div>
           )}
@@ -231,6 +161,7 @@ export function ThankYou() {
   const amount = Number(p.get('amount')) || 0
   const monthly = p.get('frequency') === 'monthly'
   const pending = p.get('pending') === '1'
+  const currency = p.get('currency') || 'USD'
   return (
     <section className="thanks">
       <div className="wrap thanks__in">
@@ -240,14 +171,14 @@ export function ThankYou() {
             <motion.span key={i} className="burst" initial={{ opacity: 1, x: 0, y: 0, scale: 0.6 }} animate={{ opacity: 0, x: Math.cos((i / 8) * Math.PI * 2) * 90, y: Math.sin((i / 8) * Math.PI * 2) * 90, scale: 1 }} transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }} />
           ))}
         </motion.div>
-        <h1>Thank you{amount ? ` for your ${money(amount)}${monthly ? ' monthly' : ''} gift` : ''}.</h1>
+        <h1>Thank you{amount ? ` for your ${money(amount, currency)}${monthly ? ' monthly' : ''} gift` : ''}.</h1>
         <p className="lead">
           {pending
             ? 'Once your payment comes through, our team will confirm it by email. Your kindness reaches the children of Kiboga directly.'
-            : `Your gift to ${p.get('purpose') || 'God’s Will'} is on its way to the children of Kiboga. A receipt is on its way to your inbox.`}
+            : `Your gift to ${p.get('purpose') || 'Legacy of Love'} is on its way to the children of Kiboga. You’ll get a payment confirmation from ${currency === 'UGX' ? 'your mobile network' : 'PayPal'} shortly.`}
         </p>
         <h2 className="share-title">Double your impact — share it</h2>
-        <ShareButtons title="God’s Will Orphanage" text="I just gave to God’s Will Orphanage in Kiboga, Uganda. Join me:" url={window.location.origin + '/donate'} />
+        <ShareButtons title="The Legacy of Love Global Foundation" text="I just gave to The Legacy of Love Global Foundation in Kiboga, Uganda. Join me:" url={window.location.origin + '/donate'} />
         <div className="btn-row center">
           <Link className="btn btn--ghost" to="/stories">Read stories from the home</Link>
           <Link className="btn btn--ghost" to="/">Back to home</Link>

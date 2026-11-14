@@ -31,7 +31,7 @@ export const useSettings = () => useContext(SettingsCtx)
 
 export function useDocumentTitle(title, description) {
   useEffect(() => {
-    const base = "God's Will Orphanage"
+    const base = 'The Legacy of Love Global Foundation'
     document.title = title ? `${title} | ${base}` : `${base} — Kiboga, Uganda`
     if (description) {
       let m = document.querySelector('meta[name="description"]')

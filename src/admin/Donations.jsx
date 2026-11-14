@@ -3,11 +3,12 @@ import { useSearchParams } from 'react-router-dom'
 import { Plus, Download, Search } from 'lucide-react'
 import { listDonations, saveDonation, deleteDonation, listCampaigns } from '../lib/api.js'
 import { useAsync } from '../lib/hooks.jsx'
-import { money } from '../config/site.js'
+import { money, usdValue } from '../config/site.js'
+import { useSettings } from '../lib/hooks.jsx'
 import { Drawer, Confirm, StatusPill, Empty, downloadCSV, fmtDateTime, useToast } from './kit.jsx'
 
 const STATUSES = ['pending', 'completed', 'failed', 'refunded']
-const METHODS = { paypal: 'PayPal', paypal_link: 'PayPal link', paypal_subscription: 'PayPal monthly', mobile_money: 'Mobile Money', bank: 'Bank transfer', cash: 'Cash', cheque: 'Cheque', other: 'Other' }
+const METHODS = { card: 'Card', paypal: 'PayPal', paypal_link: 'PayPal link', paypal_subscription: 'PayPal monthly', mtn_momo: 'MTN MoMo', airtel_money: 'Airtel Money', mobile_money: 'Mobile Money (manual)', bank: 'Bank transfer', cash: 'Cash', cheque: 'Cheque', other: 'Other' }
 
 export default function Donations() {
   const [params, setParams] = useSearchParams()
@@ -17,12 +18,13 @@ export default function Donations() {
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState(null)
   const status = params.get('status') || ''
+  const { settings } = useSettings()
 
   const rows = useMemo(() => (data || []).filter((d) =>
     (!status || d.status === status) &&
-    (!q || `${d.donor_name} ${d.donor_email} ${d.designation} ${d.provider_ref}`.toLowerCase().includes(q.toLowerCase()))
+    (!q || `${d.donor_name} ${d.donor_email} ${d.donor_phone} ${d.designation} ${d.provider_ref}`.toLowerCase().includes(q.toLowerCase()))
   ), [data, status, q])
-  const sum = rows.filter((d) => d.status === 'completed').reduce((s, d) => s + Number(d.amount || 0), 0)
+  const sum = rows.filter((d) => d.status === 'completed').reduce((s, d) => s + usdValue(d, settings?.usd_to_ugx), 0)
   const campName = (id) => camps.data?.find((c) => c.id === id)?.title
 
   async function setStatus(d, s) {
@@ -42,7 +44,7 @@ export default function Donations() {
         <h1 className="a-title">Donations</h1>
         <div className="a-actions">
           <button className="btn btn--ghost btn--sm" onClick={() => downloadCSV(`donations-${new Date().toISOString().slice(0, 10)}.csv`, rows, [
-            { label: 'Date', key: 'created_at' }, { label: 'Name', key: 'donor_name' }, { label: 'Email', key: 'donor_email' },
+            { label: 'Date', key: 'created_at' }, { label: 'Name', key: 'donor_name' }, { label: 'Email', key: 'donor_email' }, { label: 'Phone', key: 'donor_phone' },
             { label: 'Amount', key: 'amount' }, { label: 'Currency', key: 'currency' }, { label: 'Frequency', key: 'frequency' },
             { label: 'For', get: (d) => d.designation || campName(d.campaign_id) || 'General' }, { label: 'Method', key: 'method' },
             { label: 'Status', key: 'status' }, { label: 'Reference', key: 'provider_ref' }, { label: 'Message', key: 'message' },
@@ -59,7 +61,7 @@ export default function Donations() {
             <button key={s} className={status === s ? 'is-on' : ''} onClick={() => setParams(s ? { status: s } : {})}>{s || 'All'}</button>
           ))}
         </div>
-        <span className="toolbar__sum">{rows.length} gifts · {money(sum)} completed</span>
+        <span className="toolbar__sum">{rows.length} gifts · about {money(sum)} completed</span>
       </div>
 
       {loading ? null : rows.length ? (
@@ -70,7 +72,7 @@ export default function Donations() {
               {rows.map((d) => (
                 <tr key={d.id} onClick={() => setEdit(d)} className="clickable">
                   <td data-label="Date">{fmtDateTime(d.created_at)}</td>
-                  <td data-label="Donor"><strong>{d.donor_name || 'Anonymous'}</strong><br /><small className="muted">{d.donor_email}</small></td>
+                  <td data-label="Donor"><strong>{d.donor_name || 'Anonymous'}</strong><br /><small className="muted">{d.donor_email || d.donor_phone}</small></td>
                   <td data-label="Amount"><strong>{money(d.amount, d.currency)}</strong>{d.frequency === 'monthly' && <small className="muted"> /mo</small>}</td>
                   <td data-label="For">{d.designation || campName(d.campaign_id) || 'General'}</td>
                   <td data-label="Method">{METHODS[d.method] || d.method}</td>

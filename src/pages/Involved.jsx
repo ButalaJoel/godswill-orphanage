@@ -6,10 +6,10 @@ import { useDocumentTitle } from '../lib/hooks.jsx'
 import { SITE } from '../config/site.js'
 
 export function GetInvolved() {
-  useDocumentTitle('Get involved', 'Volunteer, partner or fundraise with God’s Will Orphanage.')
+  useDocumentTitle('Get involved', 'Volunteer, partner or fundraise with The Legacy of Love Global Foundation.')
   return (
     <>
-      <PageHero title="Give your time, voice and skills" intro="Money is only one way to help. Volunteers, partners and advocates keep God’s Will growing." image="/images/volunteers-and-children.webp" />
+      <PageHero title="Give your time, voice and skills" intro="Money is only one way to help. Volunteers, partners and advocates keep Legacy of Love growing." image="/images/volunteers-and-children.webp" />
 
       <section id="volunteer" className="section">
         <div className="wrap split">
@@ -65,8 +65,8 @@ export function GetInvolved() {
       <section id="share" className="section">
         <div className="wrap measure-center">
           <h2>Spread the word</h2>
-          <p className="lead">Awareness is key. Share God’s Will with your friends, family and church — every share can lead to a meal, a school term or a cow.</p>
-          <ShareButtons title="God’s Will Orphanage" text="God’s Will Orphanage cares for 110 orphans in Kiboga, Uganda. Help them here:" url={window.location.origin} />
+          <p className="lead">Awareness is key. Share Legacy of Love with your friends, family and church — every share can lead to a meal, a school term or a cow.</p>
+          <ShareButtons title="The Legacy of Love Global Foundation" text="The Legacy of Love Global Foundation cares for 110 orphans in Kiboga, Uganda. Help them here:" url={window.location.origin} />
         </div>
       </section>
     </>
@@ -74,7 +74,7 @@ export function GetInvolved() {
 }
 
 export function Contact() {
-  useDocumentTitle('Contact us', 'Contact God’s Will Orphanage in Kiboga, Uganda.')
+  useDocumentTitle('Contact us', 'Contact The Legacy of Love Global Foundation in Kiboga, Uganda.')
   return (
     <>
       <PageHero title="Let’s talk" intro="Questions about giving, sponsoring, visiting or partnering — we’d love to hear from you." />

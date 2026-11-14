@@ -90,7 +90,7 @@ export function GiveWidget({ campaign, title = 'Give a child a future', defaultA
         <Heart className="heart" size={22} fill="currentColor" aria-hidden="true" />
         {amount ? `Donate ${money(amount)}${frequency === 'monthly' ? ' monthly' : ''}` : 'Choose an amount'}
       </button>
-      <p className="give-widget__secure">Secure payment with PayPal or card. Mobile Money coming soon.</p>
+      <p className="give-widget__secure">Pay by card, PayPal or Mobile Money. Secure checkout.</p>
     </form>
   )
 }

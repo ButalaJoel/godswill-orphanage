@@ -1,85 +1,102 @@
-# God's Will Orphanage — website + staff dashboard
+# The Legacy of Love Global Foundation — website, donations and staff dashboard
 
-React (Vite) website and staff dashboard for God's Will Orphanage and Charity Organisation
-(www.godswillafrica.org). It replaces the old WordPress / Beaver Builder site.
-
-The site runs right away in **demo mode**: seed content, and the dashboard saves to the browser.
-Add the Supabase keys and it switches to the real database automatically.
-
-## Run it
+Website: **thelegacyofloveglobalfoundation.org**
+React (Vite) site + staff dashboard, Supabase database, and payment functions on Vercel.
 
 ```powershell
 npm install
-npm run dev        # http://localhost:5173  ·  dashboard at /admin
-npm run build      # production build in dist/
+npm run dev        # http://localhost:5173 — dashboard at /admin
 ```
 
-## What's inside
+Without any keys the site runs in **demo mode**: built-in content, and the dashboard saves to your browser only.
 
-| Area | Path |
+---
+
+## Go live — in this order (about 45 minutes)
+
+### 1. Database — Supabase (10 min, free)
+1. In the Supabase dashboard, open the organisation menu at the top left (it says **Peacock Paints**), choose **New organization**, name it **The Legacy of Love**, and pick the **Free** plan. A separate organisation keeps the foundation's data apart from Peacock, and lets you hand it over to the client later.
+2. Inside the new organisation, click **New project**. Name it `legacy-of-love`, set a strong database password (save it), and choose the region **West EU (Ireland)** or **Central EU (Frankfurt)**. Click **Create**.
+   *The free plan allows 2 active projects per account. Peacock is one, so this will be the second.*
+3. Open **SQL Editor**, then New query. Paste the whole of **`supabase/setup.sql`** and click **Run**.
+4. Go to **Authentication → Sign In / Providers → Email**, turn **off** "Allow new users to sign up", and save.
+5. Go to **Authentication → Users → Add user → Create new user**, enter your email and a password, and tick **Auto Confirm User**.
+6. In the SQL Editor, run this line with your email in it:
+   ```sql
+   insert into staff (user_id, email) select id, email from auth.users where email = 'you@example.com';
+   ```
+7. Open **Project Settings → API** and copy three things: the **Project URL**, the **anon public** key and the **service_role** key.
+
+### 2. PayPal — card + PayPal checkout (10 min)
+You need the foundation's **PayPal Business** account, and it has to be able to **receive** money. Check this; some countries' PayPal accounts can only send.
+1. Go to **developer.paypal.com** and log in with the foundation's PayPal account. Open **Apps & Credentials**, choose the **Live** tab, then **Create App**.
+2. Copy the **Client ID** and the **Secret**.
+3. *(Optional, recommended)* In the app, open **Webhooks → Add webhook**:
+   - URL: `https://YOUR-DOMAIN/api/paypal-webhook`
+   - Events: `PAYMENT.SALE.COMPLETED`, `PAYMENT.SALE.REFUNDED`, `PAYMENT.CAPTURE.REFUNDED`
+
+   Copy the **Webhook ID**. With it, every monthly payment is recorded automatically.
+
+**To test first:** use the **Sandbox** tab instead, and set `PAYPAL_ENV=sandbox` and `VITE_PAYPAL_ENV=sandbox`. The site then shows a "Test mode" notice, and you can pay with PayPal's sandbox test cards. Switch to Live keys before launch.
+
+### 3. Vercel environment variables (5 min)
+Go to Vercel → `godswill-orphanage` → **Settings → Environment Variables** and add everything from **`.env.example`** that you have. Then go to **Deployments**, open the `⋯` menu on the latest deployment, and choose **Redeploy**.
+
+| Variable | Value |
 | --- | --- |
-| Organisation config (name, phone, email, PayPal, prices) | `src/config/site.js` |
-| Seed content from the old site (programmes, appeals, stories, gallery) | `src/data/seed.js` |
-| Data layer (Supabase or demo mode) | `src/lib/api.js` |
-| Public pages | `src/pages/` |
-| Shared components (header, footer, give widget, herd, forms) | `src/components/` |
-| Staff dashboard | `src/admin/` |
-| Styles (tokens in `base.css`) | `src/styles/` |
-| Database schema, seed, PayPal function | `supabase/` |
-| Optimised photos from the old site (WebP, full and `-sm`) | `public/images/` |
+| `VITE_SITE_URL` | `https://your-domain.org` |
+| `VITE_SUPABASE_URL` | Supabase Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role key (secret) |
+| `VITE_PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_ID` | PayPal Client ID |
+| `PAYPAL_CLIENT_SECRET` | PayPal Secret |
+| `PAYPAL_ENV` and `VITE_PAYPAL_ENV` | `live` (or `sandbox` for testing) |
+| `PAYPAL_WEBHOOK_ID` | optional |
 
-### Public site
-Home, About, What we do, Appeals (dairy herd with a live herd counter and progress bar), Sponsor a child,
-Stories, Gallery (with filters and a lightbox), Get involved (volunteer and partner forms), Contact, Donate, Thank you, and Privacy.
-Old WordPress URLs redirect to the new pages (`/our-dairy-farming-initiative`, the old post URLs, and `/blog`).
+After the redeploy, open **/admin → Settings**. The "Payments" box shows a green dot for each service that's connected.
 
-### Donate flow
-- Choose once or monthly, pick a preset amount (each shows its impact) or enter your own, and choose which appeal it goes to.
-- **PayPal**: if `VITE_PAYPAL_CLIENT_ID` is set, PayPal Smart Buttons appear (PayPal account or card). If it isn't set, the button opens the existing PayPal.me link and the gift is logged as *pending* so staff can confirm it.
-- **Mobile Money**: right now the page shows the numbers from Dashboard → Settings, or "call/WhatsApp us" if none are entered. Once the MTN/Airtel API keys arrive, set `VITE_MOMO_GATEWAY_URL` and connect the gateway in `src/pages/Donate.jsx` (search for `mobileMoneyEnabled`).
-- **Bank transfer**: shows the details from Settings.
+### 4. Domain (10 min + DNS time)
+1. Go to Vercel → project → **Settings → Domains** and type the name you want (`thelegacyofloveglobalfoundation.org`). If it's available, Vercel offers to **buy** it and connects it automatically.
+2. If you buy it somewhere else (Namecheap, GoDaddy), add it in Vercel and copy the DNS records Vercel shows into the registrar's DNS settings.
+3. Add both `yourdomain.org` and `www.yourdomain.org`, and set one to redirect to the other.
+4. Update `VITE_SITE_URL` to the new domain, then Redeploy.
 
-### Dashboard (`/admin`)
-- **Overview**: totals, a 12-month chart, recent gifts, appeal progress and new messages.
-- **Donations**: search and filter, change status, record cash/bank/MoMo gifts, export CSV.
-- **Appeals**: create and edit appeals (goal, cost per item, photo, FAQs, featured on home).
-- **Stories**: write posts with a cover, photo gallery and an optional PDF (newsletters). Drafts or published.
-- **Gallery**: bulk upload. Photos are resized to WebP in the browser before upload.
-- **Sponsorship**: child profiles, first name only (safeguarding). Sponsor details stay private.
-- **Inbox**: contact, sponsorship, volunteer and partner messages, with reply by email or WhatsApp, archive and an unread badge.
-- **Subscribers**: newsletter list, copy all emails, export CSV.
-- **Settings**: announcement bar, number of children, gift amounts and their impact text, PayPal monthly plans, MoMo numbers, bank details.
+### 5. Mobile Money — through the payment gateway
+The gateway company covers both MTN and Airtel with one set of keys.
+1. Get the **API base URL**, the **secret API key**, and the **API documentation** from the gateway.
+2. Add `MOMO_GATEWAY_URL` and `MOMO_GATEWAY_KEY` in Vercel, then Redeploy.
+3. Compare **`api/_gateway.js`** with their documentation. The three marked spots (the request address and fields, the reference field, the status field) should match their API.
+4. Until then, enter the foundation's MoMo merchant numbers in **/admin → Settings → Mobile Money numbers**. Donors send to those numbers, and the gifts show as *pending* for staff to confirm.
 
-## Go live (free tiers)
+---
 
-### 1. Supabase
-1. Create a project at supabase.com.
-2. In the SQL Editor, run `supabase/schema.sql` and then `supabase/seed.sql`.
-3. Under Authentication → Providers → Email, **turn off "Allow new users to sign up"**.
-4. Under Authentication → Users → Add user, add each staff member. Then run:
-   `insert into staff (user_id, email) values ('<user uuid>', 'name@email.com');`
-5. Copy the Project URL and anon key into `.env` (see `.env.example`).
+## How payments work
 
-### 2. PayPal (needs a PayPal **Business** account)
-1. At developer.paypal.com → Apps & Credentials → Live, create an app and copy its **Client ID** and **Secret**.
-2. Put `VITE_PAYPAL_CLIENT_ID=<client id>` in `.env` (and in Vercel).
-3. Deploy the secure capture function so amounts can't be faked:
-   ```
-   npx supabase functions deploy paypal --no-verify-jwt
-   npx supabase secrets set PAYPAL_CLIENT_ID=... PAYPAL_SECRET=... PAYPAL_ENV=live
-   ```
-4. Optional, for automatic monthly gifts: in PayPal create a subscription **plan** for each monthly amount (e.g. $38), then paste the Plan IDs in Dashboard → Settings → PayPal monthly plans.
+| Tab | What the donor sees | Where it's recorded |
+| --- | --- | --- |
+| **Debit or credit card** | A card form opens on the page (powered by PayPal, no PayPal account needed) | `/api/paypal` captures the payment and records it as **completed** |
+| **PayPal** | PayPal's secure window opens over the page, and the donor returns to the thank-you page | Same as card |
+| **Monthly** (card or PayPal) | PayPal subscription; a plan for each amount is created automatically | First gift on sign-up, then each month through the webhook |
+| **Mobile Money** | Enter the number, approve the prompt with your PIN, and the page confirms | `/api/momo` records the gift and updates it to completed or failed |
+| **Bank transfer** | The bank details from Settings | Recorded as *pending* for staff to confirm |
 
-### 3. Vercel + domain
-1. Push to GitHub and import the repo in Vercel. `vercel.json` already handles page routing and image caching.
-2. Add the `VITE_*` environment variables in Vercel.
-3. Point `godswillafrica.org` at Vercel (Domains → add → update DNS at the registrar).
+Card details never touch our servers. PayPal handles them, and our server only checks the result with PayPal.
 
-## Confirm with the orphanage before launch
-- **Dairy herd goal**: currently 20 cows ($16,000). Change it in Dashboard → Appeals.
-- **Contact details**: phone +256 763 809794 (is it on WhatsApp?), and which email to show. The old site listed both a Gmail address and `info@godswill-orpch.org`.
-- **Sponsorship promise**: the site says sponsors get their child's first name, photo and story within a week, plus updates through the year.
-- **Volunteer safeguarding checks and photo consent**: both are mentioned on the Get involved and Privacy pages.
-- **NGO registration number**: add it to the footer once known (it builds donor trust).
-- **Social links**: add them in `src/config/site.js` → `social`.
-- **More photos**: the old site had 37. More recent photos of the children, the cows and the team will make a big difference.
+## Project map
+
+| What | Where |
+| --- | --- |
+| Organisation details (name, phone, email, prices) | `src/config/site.js` |
+| Starting content | `src/data/seed.js` (and in `supabase/setup.sql`) |
+| Pages / components / dashboard | `src/pages/`, `src/components/`, `src/admin/` |
+| Payment screens | `src/components/payments/` |
+| Server functions (PayPal, MoMo, status) | `api/` (gateway connection: `api/_gateway.js`) |
+| Database | `supabase/setup.sql` |
+| Logo files | `public/brand/`, `public/images/mark.png` (the emblem), `public/favicon.png` |
+
+## Still to confirm with the foundation
+- **Domain:** which one to buy.
+- **Dairy herd goal:** currently 20 cows ($16,000). Edit it in Dashboard → Appeals.
+- **Contact details:** is +256 763 809794 on WhatsApp, and which email should be public? A new address on the new domain would look most professional.
+- **Faith wording:** the site still describes the foundation as a Christian charity. Does that stay with the new name?
+- **NGO registration number, social media links, and new photos.**

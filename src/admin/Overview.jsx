@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { listDonations, listCampaigns, listMessages, listSubscribers } from '../lib/api.js'
 import { useAsync } from '../lib/hooks.jsx'
-import { money } from '../config/site.js'
+import { money, usdValue } from '../config/site.js'
+import { useSettings } from '../lib/hooks.jsx'
 import { fmtDateTime, StatusPill } from './kit.jsx'
 
-function MonthlyChart({ donations }) {
+function MonthlyChart({ donations, rate }) {
   const months = []
   const d = new Date(); d.setDate(1)
   for (let i = 11; i >= 0; i--) {
@@ -15,7 +16,7 @@ function MonthlyChart({ donations }) {
     if (x.status !== 'completed') continue
     const t = new Date(x.created_at)
     const row = months.find((m) => m.key === `${t.getFullYear()}-${t.getMonth()}`)
-    if (row) row.total += Number(x.amount || 0)
+    if (row) row.total += usdValue(x, rate)
   }
   const max = Math.max(...months.map((m) => m.total), 1)
   return (
@@ -36,11 +37,13 @@ export default function Overview() {
   const camps = useAsync(() => listCampaigns({ all: true }), [])
   const msgs = useAsync(listMessages, [])
   const subs = useAsync(listSubscribers, [])
+  const { settings } = useSettings()
+  const rate = settings?.usd_to_ugx
   const all = dons.data || []
   const done = all.filter((d) => d.status === 'completed')
-  const total = done.reduce((s, d) => s + Number(d.amount || 0), 0)
+  const total = done.reduce((s, d) => s + usdValue(d, rate), 0)
   const now = new Date()
-  const thisMonth = done.filter((d) => { const t = new Date(d.created_at); return t.getMonth() === now.getMonth() && t.getFullYear() === now.getFullYear() }).reduce((s, d) => s + Number(d.amount || 0), 0)
+  const thisMonth = done.filter((d) => { const t = new Date(d.created_at); return t.getMonth() === now.getMonth() && t.getFullYear() === now.getFullYear() }).reduce((s, d) => s + usdValue(d, rate), 0)
   const donors = new Set(done.map((d) => (d.donor_email || '').toLowerCase()).filter(Boolean)).size
   const monthly = new Set(all.filter((d) => d.frequency === 'monthly' && d.status !== 'failed').map((d) => d.donor_email)).size
   const pending = all.filter((d) => d.status === 'pending')
@@ -60,8 +63,8 @@ export default function Overview() {
 
       <div className="a-grid">
         <section className="panel panel--wide">
-          <h2>Donations, last 12 months</h2>
-          <MonthlyChart donations={all} />
+          <h2>Donations, last 12 months <small className="muted">(US dollars; Mobile Money converted)</small></h2>
+          <MonthlyChart donations={all} rate={rate} />
         </section>
 
         <section className="panel">
@@ -71,7 +74,7 @@ export default function Overview() {
               {all.slice(0, 6).map((d) => (
                 <li key={d.id}>
                   <div><strong>{d.donor_name || 'Anonymous'}</strong><small>{fmtDateTime(d.created_at)} · {d.designation || 'General'}</small></div>
-                  <div className="rows__r"><strong>{money(d.amount)}</strong><StatusPill value={d.status} /></div>
+                  <div className="rows__r"><strong>{money(d.amount, d.currency)}</strong><StatusPill value={d.status} /></div>
                 </li>
               ))}
             </ul>

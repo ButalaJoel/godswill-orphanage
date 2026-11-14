@@ -14,17 +14,19 @@ export default function About() {
   ]
   return (
     <>
-      <PageHero title="We exist so no child in Kiboga grows up alone." intro="God’s Will Orphanage and Charity Organisation is a Christian charity protecting, feeding and educating orphans and vulnerable children in rural Uganda." image="/images/community-gathering.webp" />
+      <PageHero title="We exist so no child in Kiboga grows up alone." intro="The Legacy of Love Global Foundation is a Christian charity protecting, feeding and educating orphans and vulnerable children in rural Uganda." image="/images/community-gathering.webp" />
 
       <section className="section">
         <div className="wrap split">
           <div className="measure">
             <h2>Our story</h2>
             <p className="lead">We were founded in {SITE.founded} by {SITE.founder}, who grew up in Kiboga – Kyankwanzi, together with a group of Ugandan Christian children’s rights activists and professionals.</p>
-            <p>God’s Will was formed to answer the ever-increasing needs of HIV/AIDS orphans and other vulnerable children living in difficult circumstances. We exist to protect, care for and enable these children to enjoy their rights while living to their full potential.</p>
+            <p>Legacy of Love was formed to answer the ever-increasing needs of HIV/AIDS orphans and other vulnerable children living in difficult circumstances. We exist to protect, care for and enable these children to enjoy their rights while living to their full potential.</p>
             <p>We teach the ways of God through justice and compassion — giving life to those who will one day give love to others.</p>
           </div>
-          <img className="split__img" src="/images/volunteers-and-children.webp" alt="Volunteers with children at the home" loading="lazy" />
+          <figure className="about-logo">
+            <img src="/brand/legacy-of-love-logo.png" alt="The Legacy of Love Global Foundation logo: caring hands holding a globe and a heart with three children" loading="lazy" />
+          </figure>
         </div>
       </section>
 

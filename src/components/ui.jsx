@@ -103,7 +103,7 @@ export function MessageForm({ kind, fields, submitLabel = 'Send message', succes
       ) : <Field key={f.name} {...f} />)}
       <input className="hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {consent && (
-        <label className="check"><input type="checkbox" required name="consent" value="yes" /> <span>I agree that God’s Will may store my details to reply to me.</span></label>
+        <label className="check"><input type="checkbox" required name="consent" value="yes" /> <span>I agree that Legacy of Love may store my details to reply to me.</span></label>
       )}
       <button className="btn btn--lg" disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : submitLabel}</button>
     </form>

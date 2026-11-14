@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
-import { getSettings, updateSettings, isDemo, resetDemo } from '../lib/api.js'
+import { getSettings, updateSettings, isDemo, resetDemo, getPaymentHealth } from '../lib/api.js'
 import { useSettings } from '../lib/hooks.jsx'
 import { IMPACT_TIERS, SITE } from '../config/site.js'
 import { useToast } from './kit.jsx'
@@ -10,6 +10,8 @@ export default function Settings() {
   const [busy, setBusy] = useState(false)
   const toast = useToast()
   const { reload } = useSettings()
+  const [health, setHealth] = useState(null)
+  useEffect(() => { getPaymentHealth().then(setHealth) }, [])
   useEffect(() => { getSettings().then((x) => setS({ ...x, impact_tiers: x.impact_tiers?.length ? x.impact_tiers : IMPACT_TIERS, plans: Object.entries(x.paypal_plans || {}) })) }, [])
   if (!s) return null
   const set = (k) => (e) => setS({ ...s, [k]: e.target.value })
@@ -25,6 +27,7 @@ export default function Settings() {
         announcement: s.announcement, announcement_link: s.announcement_link,
         impact_tiers: tiers.filter((t) => t.amount && t.label).map((t) => ({ amount: Number(t.amount), label: t.label })).sort((a, b) => a.amount - b.amount),
         mobile_money_numbers: s.mobile_money_numbers, bank_details: s.bank_details,
+        usd_to_ugx: Number(s.usd_to_ugx) || 3700,
         paypal_plans: Object.fromEntries(plans.filter(([a, id]) => a && id).map(([a, id]) => [String(Number(a)), id.trim()])),
       })
       reload(); toast('Settings saved')
@@ -57,10 +60,17 @@ export default function Settings() {
 
       <section className="panel">
         <h2>Payments</h2>
-        <p className="muted">PayPal {SITE.payments.paypalClientId ? 'checkout is connected.' : 'is using the PayPal.me link until a Client ID is added (see README).'}</p>
+        <ul className="conn">
+          <Conn ok={!isDemo} label="Database" note={isDemo ? 'Not connected — the site is in demo mode' : 'Connected'} />
+          <Conn ok={Boolean(SITE.payments.paypalClientId && health?.paypal)} label="Card and PayPal checkout"
+            note={!SITE.payments.paypalClientId ? 'Add VITE_PAYPAL_CLIENT_ID in Vercel' : !health?.paypal ? 'Add PAYPAL_CLIENT_SECRET in Vercel' : health.paypalEnv === 'sandbox' ? 'Connected — TEST mode' : 'Connected — live'} />
+          <Conn ok={Boolean(health?.paypalWebhook)} label="Monthly payments tracking" note={health?.paypalWebhook ? 'PayPal webhook connected' : 'Add PAYPAL_WEBHOOK_ID to record each month automatically'} />
+          <Conn ok={Boolean(health?.mtn)} label="MTN MoMo" note={health?.momoGateway ? 'Connected through the payment gateway' : health?.mtn ? 'Connected' : 'Waiting for the gateway API keys'} />
+          <Conn ok={Boolean(health?.airtel)} label="Airtel Money" note={health?.momoGateway ? 'Connected through the payment gateway' : health?.airtel ? 'Connected' : 'Waiting for the gateway API keys'} />
+        </ul>
         <div className="field">
           <label>PayPal monthly plans</label>
-          <small>To take automatic monthly gifts, create a subscription plan in PayPal for each amount and paste its Plan ID here.</small>
+          <small>Created automatically when someone starts a monthly gift. You only need to edit these if PayPal support asks you to.</small>
           {plans.map(([amt, id], i) => (
             <div key={i} className="tier-row">
               <input type="number" placeholder="Amount" value={amt} onChange={(e) => setPlans(plans.map((x, j) => (j === i ? [e.target.value, id] : x)))} aria-label="Monthly amount" />
@@ -70,7 +80,8 @@ export default function Settings() {
           ))}
           <button type="button" className="btn btn--sm btn--ghost" style={{ justifySelf: 'start' }} onClick={() => setPlans([...plans, ['', '']])}><Plus size={15} /> Add plan</button>
         </div>
-        <div className="field"><label>Mobile Money numbers</label><textarea rows={3} value={s.mobile_money_numbers || ''} onChange={set('mobile_money_numbers')} placeholder={'MTN MoMo: 07XX XXX XXX (Account name)\nAirtel Money: 07XX XXX XXX'} /><small>Shown on the donate page until instant Mobile Money checkout goes live. Leave empty to show “call us”.</small></div>
+        <div className="field"><label>Exchange rate (UGX per US dollar)</label><input type="number" min="1000" value={s.usd_to_ugx ?? 3700} onChange={set('usd_to_ugx')} /><small>Used to suggest Mobile Money amounts and to add shilling gifts to dollar totals. Update it now and then.</small></div>
+        <div className="field"><label>Mobile Money numbers</label><textarea rows={3} value={s.mobile_money_numbers || ''} onChange={set('mobile_money_numbers')} placeholder={'MTN MoMo: 07XX XXX XXX (Account name)\nAirtel Money: 07XX XXX XXX'} /><small>Shown on the donate page only while instant Mobile Money checkout isn’t connected. Leave empty to show “call us”.</small></div>
         <div className="field"><label>Bank details</label><textarea rows={4} value={s.bank_details || ''} onChange={set('bank_details')} placeholder={'Bank name\nAccount name\nAccount number\nSWIFT'} /></div>
       </section>
 
@@ -83,4 +94,8 @@ export default function Settings() {
       )}
     </form>
   )
+}
+
+function Conn({ ok, label, note }) {
+  return <li className={`conn__row ${ok ? 'is-ok' : ''}`}><span className="conn__dot" aria-hidden="true" /><strong>{label}</strong><span className="muted">{note}</span></li>
 }

@@ -28,9 +28,9 @@ function Login({ onDone }) {
   return (
     <div className="login">
       <form className="login__card" onSubmit={submit}>
-        <img src="/images/mark.png" alt="" width="64" height="68" />
+        <img className="login__logo" src="/brand/legacy-of-love-logo.png" alt="The Legacy of Love Global Foundation" />
         <h1>Staff dashboard</h1>
-        <p className="muted">God’s Will Orphanage and Charity Organisation</p>
+        <p className="muted">The Legacy of Love Global Foundation</p>
         {isDemo && <div className="notice notice--warn">Demo mode: the database isn’t connected yet, so any email and password will open the dashboard and changes stay in this browser.</div>}
         {err && <div className="notice notice--err" role="alert">{err}</div>}
         {msg && <div className="notice notice--ok" role="status">{msg}</div>}
@@ -80,8 +80,8 @@ export default function Admin() {
       <div className={`admin ${menu ? 'menu-open' : ''}`}>
         <aside className="aside">
           <div className="aside__brand">
-            <img src="/images/mark.png" alt="" width="36" height="38" />
-            <div><strong>God’s Will</strong><small>Dashboard</small></div>
+            <img src="/images/mark.png" alt="" width="38" height="37" />
+            <div><strong>Legacy of Love</strong><small>Dashboard</small></div>
             <button className="icon-btn aside__close" onClick={() => setMenu(false)} aria-label="Close menu"><X /></button>
           </div>
           <nav onClick={() => setMenu(false)}>

@@ -1,12 +1,14 @@
 
 :root {
-  /* Brand — taken from the GWOCO logo */
-  --teal: #0b5d5b;
-  --teal-700: #084644;
+  /* Brand — taken from The Legacy of Love Global Foundation logo */
+  --teal: #03717e;
+  --teal-700: #035a64;
   --teal-900: #062f2e;
   --teal-100: #d6ebe6;
   --magenta: #a3246f;
   --magenta-100: #f6e3ee;
+  --maroon: #730001;
+  --lime: #96ce47;
   --leaf: #5e9e32;
   --leaf-100: #e6f1dc;
   --mist: #eef5f2;

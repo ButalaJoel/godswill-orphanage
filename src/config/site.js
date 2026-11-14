@@ -1,13 +1,13 @@
 // Central organisation config. Edit here (or override from the dashboard → Settings).
 export const SITE = {
-  name: "God's Will Orphanage and Charity Organisation",
-  shortName: "God's Will",
-  acronym: 'GWOCO',
+  name: 'The Legacy of Love Global Foundation',
+  shortName: 'Legacy of Love',
+  slogan: 'Changing lives, restoring hope, building futures.',
   tagline: 'A home, a meal and a future for the children of Kiboga.',
   founded: 2016,
   founder: 'Michelle Bazatsinda',
   location: 'Masode, Kiboga District, Uganda',
-  url: 'https://www.godswillafrica.org',
+  url: import.meta.env.VITE_SITE_URL || 'https://thelegacyofloveglobalfoundation.org',
 
   contact: {
     phone: '+256 763 809794',
@@ -15,7 +15,7 @@ export const SITE = {
     // Confirm this number is on WhatsApp before launch.
     whatsapp: '256763809794',
     email: 'bazatsindamichelleplatine@gmail.com',
-    // Old site also listed info@godswill-orpch.org — switch here once a domain mailbox is set up.
+    // Switch to an @thelegacyofloveglobalfoundation.org address once the domain mailbox is set up.
   },
 
   social: {
@@ -26,12 +26,10 @@ export const SITE = {
 
   payments: {
     currency: 'USD',
-    // PayPal.me link from the current site — used as fallback until a PayPal Client ID is set.
+    // PayPal.me link — only used as a fallback until VITE_PAYPAL_CLIENT_ID is set.
     paypalMe: 'https://www.paypal.com/paypalme/godswillorphanage38',
     paypalClientId: import.meta.env.VITE_PAYPAL_CLIENT_ID || '',
-    // Mobile Money switches on automatically once the gateway URL is configured.
-    mobileMoneyEnabled: Boolean(import.meta.env.VITE_MOMO_GATEWAY_URL),
-    mobileMoneyGateway: import.meta.env.VITE_MOMO_GATEWAY_URL || '',
+    // Mobile Money switches on automatically when the MTN / Airtel keys are added on the server (see README).
   },
 
   sponsorshipMonthly: 38,
@@ -61,8 +59,12 @@ export function describeImpact(amount, tiers = IMPACT_TIERS) {
     const months = Math.floor(n / 38)
     return `${months} month${months > 1 ? 's' : ''} of school, food and care for one child`
   }
-  return 'Food, school and care for the children at God’s Will'
+  return 'Food, school and care for the children in our care'
 }
 
 export const money = (n, cur = 'USD') =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(Number(n) || 0)
+
+// A gift's value in US dollars (Mobile Money gifts are recorded in shillings).
+export const usdValue = (d, rate = 3700) =>
+  d.currency === 'UGX' ? Number(d.amount || 0) / (Number(rate) || 3700) : Number(d.amount || 0)
