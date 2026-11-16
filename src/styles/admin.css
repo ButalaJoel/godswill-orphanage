@@ -2,7 +2,7 @@
 .admin { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; background: #f4f8f6; font-size: 0.97rem; }
 .aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--teal-900); color: var(--teal-100); padding: 18px 12px; overflow-y: auto; z-index: 60; }
 .aside__brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; }
-.aside__brand strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1.15rem; line-height: 1; }
+.aside__brand strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1rem; line-height: 1.1; white-space: nowrap; }
 .aside__brand small { color: var(--teal-100); }
 .aside .aside__close { display: none; margin-left: auto; color: #fff; }
 .aside nav { display: grid; gap: 2px; }

@@ -81,7 +81,7 @@ export default function Admin() {
         <aside className="aside">
           <div className="aside__brand">
             <img src="/images/mark.png" alt="" width="38" height="37" />
-            <div><strong>Legacy of Love</strong><small>Dashboard</small></div>
+            <div><strong>The Legacy of Love</strong><small>Global Foundation</small></div>
             <button className="icon-btn aside__close" onClick={() => setMenu(false)} aria-label="Close menu"><X /></button>
           </div>
           <nav onClick={() => setMenu(false)}>

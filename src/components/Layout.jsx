@@ -74,7 +74,7 @@ function Header() {
         <Link to="/" className="brand" aria-label="The Legacy of Love Global Foundation — home">
           <img src="/images/mark.png" alt="" width="52" height="50" />
           <span className="brand__text">
-            <strong>Legacy of Love</strong>
+            <strong>The Legacy of Love</strong>
             <small>Global Foundation</small>
           </span>
         </Link>
@@ -126,7 +126,7 @@ function Footer() {
         <div className="footer-col footer-col--brand">
           <Link to="/" className="brand brand--light">
             <img src="/images/mark.png" alt="" width="52" height="50" />
-            <span className="brand__text"><strong>Legacy of Love</strong><small>Global Foundation</small></span>
+            <span className="brand__text"><strong>The Legacy of Love</strong><small>Global Foundation</small></span>
           </Link>
           <p className="footer-slogan">{SITE.slogan}</p>
           <p>Caring for orphans and vulnerable children in {SITE.location}, since {SITE.founded}.</p>

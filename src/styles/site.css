@@ -25,7 +25,7 @@
 .menu-btn { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; cursor: pointer; place-items: center; }
 .drawer { display: none; }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .nav { display: none; }
   .header-actions { margin-left: auto; }
   .menu-btn { display: grid; }
