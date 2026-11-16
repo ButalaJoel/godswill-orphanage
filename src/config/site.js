@@ -1,7 +1,7 @@
 // Central organisation config. Edit here (or override from the dashboard → Settings).
 export const SITE = {
   name: 'The Legacy of Love Global Foundation',
-  shortName: 'Legacy of Love',
+  shortName: 'The Legacy of Love Global Foundation',
   slogan: 'Changing lives, restoring hope, building futures.',
   tagline: 'A home, a meal and a future for the children of Kiboga.',
   founded: 2016,

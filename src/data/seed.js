@@ -106,7 +106,7 @@ export const stories = [
     category: 'Dairy',
     published_at: '2024-02-21',
     published: true,
-    body: `Dairy farming at Legacy of Love reaches far beyond the milk cup.
+    body: `Dairy farming at The Legacy of Love Global Foundation reaches far beyond the milk cup.
 
 ## Funding education
 Proceeds from the sale of milk and milk products go back into the orphanage, directly funding education — from textbooks to extracurricular activities.
@@ -126,7 +126,7 @@ The initiative meets immediate needs while laying a foundation for the future. I
     category: 'Dairy',
     published_at: '2024-02-21',
     published: true,
-    body: `At Legacy of Love, farming is part of growing up.
+    body: `At The Legacy of Love Global Foundation, farming is part of growing up.
 
 ## Learning through farming
 Children and caregivers receive hands-on training in dairy farming, from animal care to milk processing. The skills support the orphanage today and equip the children for tomorrow.
@@ -146,7 +146,7 @@ By bringing sustainable farming into daily life, the children receive an educati
     category: 'Dairy',
     published_at: '2024-02-21',
     published: true,
-    body: `Every cow given to Legacy of Love begins a journey that ends in a child's cup.
+    body: `Every cow given to The Legacy of Love Global Foundation begins a journey that ends in a child's cup.
 
 ## The arrival
 Each cow is welcomed into a caring environment with a healthy diet and regular check-ups so she can produce well.

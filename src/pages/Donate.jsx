@@ -68,7 +68,7 @@ export default function Donate() {
   return (
     <div className="donate">
       <div className="donate__side">
-        <img src="/images/happy-faces.webp" alt="Children smiling at Legacy of Love" />
+        <img src="/images/happy-faces.webp" alt="Children smiling at The Legacy of Love Global Foundation" />
         <div className="donate__side-text">
           <p className="donate__quote">“Giving life to those who will give love to others.”</p>
           <ul className="donate__trust">
@@ -175,7 +175,7 @@ export function ThankYou() {
         <p className="lead">
           {pending
             ? 'Once your payment comes through, our team will confirm it by email. Your kindness reaches the children of Kiboga directly.'
-            : `Your gift to ${p.get('purpose') || 'Legacy of Love'} is on its way to the children of Kiboga. You’ll get a payment confirmation from ${currency === 'UGX' ? 'your mobile network' : 'PayPal'} shortly.`}
+            : `Your gift to ${p.get('purpose') || 'The Legacy of Love Global Foundation'} is on its way to the children of Kiboga. You’ll get a payment confirmation from ${currency === 'UGX' ? 'your mobile network' : 'PayPal'} shortly.`}
         </p>
         <h2 className="share-title">Double your impact — share it</h2>
         <ShareButtons title="The Legacy of Love Global Foundation" text="I just gave to The Legacy of Love Global Foundation in Kiboga, Uganda. Join me:" url={window.location.origin + '/donate'} />

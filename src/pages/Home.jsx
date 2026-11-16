@@ -15,7 +15,7 @@ function Hero({ children }) {
   return (
     <section className="hero">
       <motion.img
-        className="hero__img" src="/images/hero-sisters.webp" alt="Two smiling sisters at Legacy of Love in Kiboga"
+        className="hero__img" src="/images/hero-sisters.webp" alt="Two smiling sisters at The Legacy of Love Global Foundation in Kiboga"
         initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
       />
       <div className="hero__shade" />
@@ -23,7 +23,7 @@ function Hero({ children }) {
         <div className="hero__copy">
           <motion.h1 {...rise(0.1)}>A home, a meal and a future for every child in Kiboga.</motion.h1>
           <motion.p className="hero__lead" {...rise(0.3)}>
-            Legacy of Love cares for {children} orphans and vulnerable children in rural Uganda. Your gift keeps them fed, healthy and in school.
+            The Legacy of Love Global Foundation cares for {children} orphans and vulnerable children in rural Uganda. Your gift keeps them fed, healthy and in school.
           </motion.p>
           <motion.div className="hero__links" {...rise(0.45)}>
             <Link to="/sponsor" className="btn btn--light">Sponsor a child</Link>

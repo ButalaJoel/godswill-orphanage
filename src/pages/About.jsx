@@ -21,7 +21,7 @@ export default function About() {
           <div className="measure">
             <h2>Our story</h2>
             <p className="lead">We were founded in {SITE.founded} by {SITE.founder}, who grew up in Kiboga – Kyankwanzi, together with a group of Ugandan Christian children’s rights activists and professionals.</p>
-            <p>Legacy of Love was formed to answer the ever-increasing needs of HIV/AIDS orphans and other vulnerable children living in difficult circumstances. We exist to protect, care for and enable these children to enjoy their rights while living to their full potential.</p>
+            <p>The Legacy of Love Global Foundation was formed to answer the ever-increasing needs of HIV/AIDS orphans and other vulnerable children living in difficult circumstances. We exist to protect, care for and enable these children to enjoy their rights while living to their full potential.</p>
             <p>We teach the ways of God through justice and compassion — giving life to those who will one day give love to others.</p>
           </div>
           <figure className="about-logo">

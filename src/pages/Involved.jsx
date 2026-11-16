@@ -9,7 +9,7 @@ export function GetInvolved() {
   useDocumentTitle('Get involved', 'Volunteer, partner or fundraise with The Legacy of Love Global Foundation.')
   return (
     <>
-      <PageHero title="Give your time, voice and skills" intro="Money is only one way to help. Volunteers, partners and advocates keep Legacy of Love growing." image="/images/volunteers-and-children.webp" />
+      <PageHero title="Give your time, voice and skills" intro="Money is only one way to help. Volunteers, partners and advocates keep The Legacy of Love Global Foundation growing." image="/images/volunteers-and-children.webp" />
 
       <section id="volunteer" className="section">
         <div className="wrap split">
@@ -65,7 +65,7 @@ export function GetInvolved() {
       <section id="share" className="section">
         <div className="wrap measure-center">
           <h2>Spread the word</h2>
-          <p className="lead">Awareness is key. Share Legacy of Love with your friends, family and church — every share can lead to a meal, a school term or a cow.</p>
+          <p className="lead">Awareness is key. Share The Legacy of Love Global Foundation with your friends, family and church — every share can lead to a meal, a school term or a cow.</p>
           <ShareButtons title="The Legacy of Love Global Foundation" text="The Legacy of Love Global Foundation cares for 110 orphans in Kiboga, Uganda. Help them here:" url={window.location.origin} />
         </div>
       </section>

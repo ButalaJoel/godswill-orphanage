@@ -16,7 +16,7 @@ export function Stories() {
   const shown = (data || []).filter((s) => cat === 'All' || s.category === cat)
   return (
     <>
-      <PageHero title="Stories from the home" intro="News, milestones and everyday moments from the children and team at Legacy of Love." />
+      <PageHero title="Stories from the home" intro="News, milestones and everyday moments from the children and team at The Legacy of Love Global Foundation." />
       <section className="section">
         <div className="wrap">
           <ErrorNote error={error} />
@@ -59,7 +59,7 @@ export function Story() {
           {Array.isArray(s.gallery) && s.gallery.length > 0 && <StoryGallery images={s.gallery} />}
           <aside className="article__give">
             <h2>Help write the next chapter</h2>
-            <p>Your gift keeps children at Legacy of Love fed, healthy and in school.</p>
+            <p>Your gift keeps children at The Legacy of Love Global Foundation fed, healthy and in school.</p>
             <GiveButton size="lg">Donate</GiveButton>
           </aside>
           <ShareButtons title={s.title} text={s.title} />
@@ -97,7 +97,7 @@ export function Gallery() {
   const shown = (data || []).filter((g) => cat === 'All' || g.category === cat)
   return (
     <>
-      <PageHero title="Life at Legacy of Love" intro="Meals, lessons, celebrations and the first cows of our dairy herd." />
+      <PageHero title="Life at The Legacy of Love Global Foundation" intro="Meals, lessons, celebrations and the first cows of our dairy herd." />
       <section className="section">
         <div className="wrap">
           <ErrorNote error={error} />

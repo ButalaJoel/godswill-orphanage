@@ -6,13 +6,13 @@ import { SITE, money } from '../config/site.js'
 import { BookOpen, Soup, HeartPulse, Shirt } from 'lucide-react'
 
 export default function Sponsor() {
-  useDocumentTitle('Sponsor a child', `Sponsor a child at Legacy of Love for ${money(SITE.sponsorshipMonthly)} a month.`)
+  useDocumentTitle('Sponsor a child', `Sponsor a child at The Legacy of Love Global Foundation for ${money(SITE.sponsorshipMonthly)} a month.`)
   const { data: kids, loading } = useAsync(() => listChildren(), [])
   const monthly = SITE.sponsorshipMonthly
   const waiting = (kids || []).filter((k) => k.status !== 'sponsored')
   return (
     <>
-      <PageHero title={`${money(monthly)} a month. One child. A whole future.`} intro="Sponsorship keeps a child at Legacy of Love in school, fed and cared for — and connects you to their story as they grow." image="/images/classroom.webp">
+      <PageHero title={`${money(monthly)} a month. One child. A whole future.`} intro="Sponsorship keeps a child at The Legacy of Love Global Foundation in school, fed and cared for — and connects you to their story as they grow." image="/images/classroom.webp">
         <div className="btn-row"><GiveButton size="lg" to={`/donate?frequency=monthly&amount=${monthly}&designation=Child%20sponsorship`}>Sponsor a child now</GiveButton></div>
       </PageHero>
 

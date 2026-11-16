@@ -90,7 +90,7 @@ async function mtnRequest(msisdn, ugx) {
       currency: mtnCurrency(),
       externalId: ref.slice(0, 20),
       payer: { partyIdType: 'MSISDN', partyId: `256${msisdn}` },
-      payerMessage: 'Gift to Legacy of Love',
+      payerMessage: 'Gift to The Legacy of Love Global Foundation',
       payeeNote: 'Donation',
     }),
   })
