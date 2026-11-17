@@ -1,21 +1,63 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle, ChevronDown } from 'lucide-react'
 import { SITE } from '../config/site.js'
 import { useSettings } from '../lib/hooks.jsx'
 import NewsletterForm from './NewsletterForm.jsx'
 
-const NAV = [
-  { to: '/about', label: 'About us' },
-  { to: '/leadership', label: 'Leadership' },
-  { to: '/programmes', label: 'What we do' },
-  { to: '/campaigns/dairy-herd', label: 'Dairy appeal' },
+// Desktop menu: pages grouped so they fit on one line. The mobile menu lists every page.
+const NAV_GROUPS = [
+  { label: 'About', items: [
+    { to: '/about', label: 'About us', note: 'Our story, mission and values' },
+    { to: '/leadership', label: 'Leadership', note: 'The team that leads the foundation' },
+    { to: '/gallery', label: 'Gallery', note: 'Photos from the home' },
+  ] },
+  { label: 'Our work', items: [
+    { to: '/programmes', label: 'What we do', note: 'Nutrition, education, health and more' },
+    { to: '/campaigns/dairy-herd', label: 'Dairy appeal', note: 'Give a cow that feeds the children' },
+    { to: '/stories', label: 'Stories', note: 'News and stories from Kiboga' },
+  ] },
   { to: '/sponsor', label: 'Sponsor a child' },
-  { to: '/stories', label: 'Stories' },
-  { to: '/gallery', label: 'Gallery' },
   { to: '/get-involved', label: 'Get involved' },
+  { to: '/contact', label: 'Contact' },
 ]
+const NAV = NAV_GROUPS.flatMap((g) => g.items || [g])
+
+function NavGroup({ group, open, onToggle, onClose }) {
+  const { pathname } = useLocation()
+  const ref = useRef(null)
+  const active = group.items.some((i) => pathname.startsWith(i.to))
+  useEffect(() => {
+    if (!open) return
+    const onDoc = (e) => { if (!ref.current?.contains(e.target)) onClose() }
+    const onKey = (e) => { if (e.key === 'Escape') { onClose(); ref.current?.querySelector('button')?.focus() } }
+    document.addEventListener('pointerdown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDoc); document.removeEventListener('keydown', onKey) }
+  }, [open, onClose])
+  return (
+    <div
+      ref={ref}
+      className={`nav__group ${open ? 'is-open' : ''}`}
+      onMouseEnter={() => onToggle(true)}
+      onMouseLeave={() => onClose()}
+      onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget)) onClose() }}
+    >
+      <button type="button" className={`nav__link nav__trigger ${active ? 'active' : ''}`} aria-expanded={open} onClick={() => onToggle()}>
+        {group.label} <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <div className="nav__menu" hidden={!open}>
+        {group.items.map((i) => (
+          <NavLink key={i.to} to={i.to} className="nav__item" onClick={onClose}>
+            <strong>{i.label}</strong>
+            <span>{i.note}</span>
+          </NavLink>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function GiveButton({ size, children = 'Donate', to = '/donate', className = '', ...rest }) {
   return (
@@ -52,9 +94,10 @@ function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [top, setTop] = useState(0)
+  const [menu, setMenu] = useState(null)
   const headerRef = useRef(null)
   const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => { setOpen(false); setMenu(null) }, [pathname])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
     on(); window.addEventListener('scroll', on, { passive: true })
@@ -80,8 +123,14 @@ function Header() {
           </span>
         </Link>
         <nav className="nav" aria-label="Main">
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} className="nav__link">{n.label}</NavLink>
+          {NAV_GROUPS.map((g) => g.items ? (
+            <NavGroup
+              key={g.label} group={g} open={menu === g.label}
+              onToggle={(force) => setMenu((m) => (force === true ? g.label : m === g.label ? null : g.label))}
+              onClose={() => setMenu((m) => (m === g.label ? null : m))}
+            />
+          ) : (
+            <NavLink key={g.to} to={g.to} className="nav__link">{g.label}</NavLink>
           ))}
         </nav>
         <div className="header-actions">
@@ -97,7 +146,6 @@ function Header() {
         <div id="drawer" className={`drawer ${open ? 'is-open' : ''}`} hidden={!open} style={{ top }}>
           <nav aria-label="Mobile">
             {NAV.map((n) => <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</NavLink>)}
-            <NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink>
           </nav>
           <GiveButton size="lg" className="btn--block" onClick={() => setOpen(false)}>Donate now</GiveButton>
           <a className="drawer__call" href={SITE.contact.phoneHref}><Phone size={18} /> {SITE.contact.phone}</a>

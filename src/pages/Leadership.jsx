@@ -16,7 +16,7 @@ export default function Leadership() {
     <>
       <PageHero
         title="Our leadership"
-        intro={`The team that guides ${SITE.name}: setting direction, running our programmes and bringing health care to the children and communities we serve.`}
+        intro={`The team that guides ${SITE.name}: setting direction, running our programmes, bringing health care to the children and communities we serve, and keeping every gift accountable.`}
       />
 
       <section className="section">

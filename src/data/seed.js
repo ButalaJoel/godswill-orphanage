@@ -214,4 +214,11 @@ export const team = [
     title: 'Health & Medical Outreach',
     bio: 'Directs the Foundation’s health portfolio, including medical camps, community health initiatives and health awareness campaigns. Builds partnerships with medical professionals and health facilities to extend quality care to children and their communities.',
   },
+  {
+    id: 't-4', sort: 4, visible: true, photo: '',
+    name: 'Kyakwera Alicia',
+    role: 'Director of Finance and Administration',
+    title: 'Finance & Administration',
+    bio: 'Oversees the Foundation’s financial management, budgeting and accountability. Maintains accurate financial records and reporting for donors and regulators, and manages the administrative operations, policies and systems that keep the organisation running efficiently.',
+  },
 ]
