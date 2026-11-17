@@ -5,6 +5,7 @@ import { Loading } from './components/ui.jsx'
 import { SettingsProvider } from './lib/hooks.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
+import Leadership from './pages/Leadership.jsx'
 import Programmes, { Campaigns } from './pages/Programmes.jsx'
 import Campaign from './pages/Campaign.jsx'
 import Sponsor from './pages/Sponsor.jsx'
@@ -29,6 +30,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
+            <Route path="leadership" element={<Leadership />} />
             <Route path="programmes" element={<Programmes />} />
             <Route path="campaigns" element={<Campaigns />} />
             <Route path="campaigns/:slug" element={<Campaign />} />

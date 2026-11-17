@@ -138,7 +138,7 @@ function Sponsor() {
           </ol>
           <GiveButton size="lg" to="/sponsor">Sponsor a child</GiveButton>
         </div>
-        <img className="sponsor-band__img" src="/images/classroom-writing.webp" alt="Children writing in class" loading="lazy" />
+        <img className="sponsor-band__img" src="/images/caregiver-and-baby.webp" alt="A caregiver holding a baby at The Legacy of Love Global Foundation" loading="lazy" />
       </div>
     </section>
   )

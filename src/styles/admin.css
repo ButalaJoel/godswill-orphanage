@@ -205,3 +205,4 @@
 .conn__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun-600); }
 .conn__row.is-ok .conn__dot { background: var(--ok); }
 @media (max-width: 600px) { .conn__row { grid-template-columns: 12px 1fr; } .conn__row .muted { grid-column: 2; } }
+.acard__noimg { aspect-ratio: 1; display: grid; place-items: center; background: linear-gradient(140deg, var(--teal), var(--teal-700)); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; }

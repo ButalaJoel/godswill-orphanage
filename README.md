@@ -27,6 +27,9 @@ Without any keys the site runs in **demo mode**: built-in content, and the dashb
    ```
 7. Open **Project Settings → API** and copy three things: the **Project URL**, the **anon public** key and the **service_role** key.
 
+### 1b. Leadership page (one-off, for databases created before it existed)
+In Supabase → SQL Editor, run **`supabase/team.sql`**. It creates the `team` table with the three leaders and adds the new photo to the gallery. After that, manage leaders in **Dashboard → Team**. Fresh installs get it from `setup.sql`.
+
 ### 2. PayPal — card + PayPal checkout (10 min)
 You need the foundation's **PayPal Business** account, and it has to be able to **receive** money. Check this; some countries' PayPal accounts can only send.
 1. Go to **developer.paypal.com** and log in with the foundation's PayPal account. Open **Apps & Credentials**, choose the **Live** tab, then **Create App**.

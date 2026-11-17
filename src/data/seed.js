@@ -162,6 +162,7 @@ A steady source of nutrition gives the children security. Knowing there is food 
 const g = (file, caption, category) => ({ id: 'g-' + file, url: img(file), thumb: `/images/${file}-sm.webp`, caption, category })
 export const gallery = [
   g('hero-sisters', 'Two sisters at the home in Kiboga', 'Children'),
+  g('caregiver-and-baby', 'A caregiver with one of our little ones', 'Children'),
   g('happy-faces', 'Smiles all round', 'Children'),
   g('smiling-friends', 'Best friends', 'Children'),
   g('classroom-writing', 'Writing practice', 'Education'),
@@ -189,3 +190,28 @@ export const gallery = [
 ]
 
 export const children = [] // Add sponsorable children from the dashboard (first name + photo only).
+
+// Leadership — managed from Dashboard → Team once the database table exists.
+export const team = [
+  {
+    id: 't-1', sort: 1, visible: true, photo: '',
+    name: 'Bazatsida Misheri',
+    role: 'Founder & Chief Executive Officer',
+    title: 'Executive Director',
+    bio: 'Provides overall strategic leadership and governance of the Foundation. Sets organisational direction and priorities, represents the Foundation before donors, partners and government, and supervises all departments to ensure accountability, compliance and measurable impact for children and families.',
+  },
+  {
+    id: 't-2', sort: 2, visible: true, photo: '',
+    name: 'Kabatesi Sylvia',
+    role: 'Director of Programmes and Projects',
+    title: 'Programmes & Projects',
+    bio: 'Leads the design, planning and implementation of the Foundation’s programmes, including education support and community development. Oversees programme budgets, monitoring and evaluation, and prepares progress and impact reports for donors and partners.',
+  },
+  {
+    id: 't-3', sort: 3, visible: true, photo: '',
+    name: 'Kamashanyu Olivia',
+    role: 'Director of Medical Outreach',
+    title: 'Health & Medical Outreach',
+    bio: 'Directs the Foundation’s health portfolio, including medical camps, community health initiatives and health awareness campaigns. Builds partnerships with medical professionals and health facilities to extend quality care to children and their communities.',
+  },
+]

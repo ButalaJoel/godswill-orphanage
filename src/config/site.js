@@ -5,9 +5,9 @@ export const SITE = {
   slogan: 'Changing lives, restoring hope, building futures.',
   tagline: 'A home, a meal and a future for the children of Kiboga.',
   founded: 2016,
-  founder: 'Michelle Bazatsinda',
+  founder: 'Bazatsida Misheri',
   location: 'Masode, Kiboga District, Uganda',
-  url: import.meta.env.VITE_SITE_URL || 'https://thelegacyofloveglobalfoundation.org',
+  url: import.meta.env.VITE_SITE_URL || 'https://www.thelegacyofloveglobalfoundation.org',
 
   contact: {
     phone: '+256 763 809794',

@@ -29,14 +29,28 @@ export function SettingsProvider({ children }) {
 }
 export const useSettings = () => useContext(SettingsCtx)
 
+const DEFAULT_DESCRIPTION = 'The Legacy of Love Global Foundation is a Christian charity caring for orphans and vulnerable children in Kiboga, Uganda. Donate, sponsor a child for $38 a month or give a dairy cow.'
+function setMeta(attr, key, value) {
+  let m = document.head.querySelector(`meta[${attr}="${key}"]`)
+  if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m) }
+  m.setAttribute('content', value)
+}
+// Sets each page's title, description and address for Google and for link previews.
 export function useDocumentTitle(title, description) {
   useEffect(() => {
     const base = 'The Legacy of Love Global Foundation'
-    document.title = title ? `${title} | ${base}` : `${base} — Kiboga, Uganda`
-    if (description) {
-      let m = document.querySelector('meta[name="description"]')
-      if (m) m.setAttribute('content', description)
-    }
+    const fullTitle = title ? `${title} | ${base}` : `${base} | Orphanage and children's charity in Kiboga, Uganda`
+    const desc = description || DEFAULT_DESCRIPTION
+    const site = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '')
+    const url = site + window.location.pathname
+    document.title = fullTitle
+    setMeta('name', 'description', desc)
+    setMeta('property', 'og:title', fullTitle)
+    setMeta('property', 'og:description', desc)
+    setMeta('property', 'og:url', url)
+    let link = document.head.querySelector('link[rel="canonical"]')
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link) }
+    link.href = url
   }, [title, description])
 }
 

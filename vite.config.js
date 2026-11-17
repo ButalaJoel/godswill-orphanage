@@ -1,7 +1,10 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-const PAGES = ['', 'about', 'programmes', 'campaigns', 'campaigns/dairy-herd', 'campaigns/where-most-needed', 'sponsor', 'stories', 'gallery', 'get-involved', 'contact', 'donate', 'privacy']
+const PAGES = ['', 'about', 'leadership', 'programmes', 'campaigns', 'campaigns/dairy-herd', 'campaigns/where-most-needed', 'sponsor', 'stories', 'gallery', 'get-involved', 'contact', 'donate', 'privacy',
+  'stories/beyond-milk-how-dairy-farming-supports-education-and-growth',
+  'stories/sustainable-farming-a-pathway-to-empowerment-for-orphans',
+  'stories/the-journey-of-a-dairy-cow-from-donation-to-nourishment']
 
 // Writes robots.txt and sitemap.xml for whatever domain VITE_SITE_URL points at.
 function seoFiles(site) {
@@ -17,7 +20,7 @@ function seoFiles(site) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const site = (env.VITE_SITE_URL || 'https://thelegacyofloveglobalfoundation.org').replace(/\/$/, '')
+  const site = (env.VITE_SITE_URL || 'https://www.thelegacyofloveglobalfoundation.org').replace(/\/$/, '')
   process.env.VITE_SITE_URL = site // makes %VITE_SITE_URL% in index.html resolve
   return {
     plugins: [react(), seoFiles(site)],

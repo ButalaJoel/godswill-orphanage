@@ -16,7 +16,11 @@ function load() {
   if (memory) return memory
   try {
     const raw = localStorage.getItem(DB_KEY)
-    if (raw) return (memory = JSON.parse(raw))
+    if (raw) {
+      memory = JSON.parse(raw)
+      memory.team ??= structuredClone(seed.team) // demo data saved before the Team section existed
+      return memory
+    }
   } catch { /* storage unavailable */ }
   memory = {
     settings: { ...seed.settings },
@@ -24,6 +28,7 @@ function load() {
     stories: structuredClone(seed.stories),
     gallery: structuredClone(seed.gallery),
     children: structuredClone(seed.children),
+    team: structuredClone(seed.team),
     donations: [],
     messages: [],
     subscribers: [],
@@ -159,6 +164,28 @@ export async function saveChild(c) {
 export async function deleteChild(id) {
   if (isDemo) return removeLocal('children', id)
   return unwrap(await supabase.from('children').delete().eq('id', id))
+}
+
+/* ------------------------------------------------------------------ team (leadership) */
+const bySort = (a, b) => (a.sort ?? 99) - (b.sort ?? 99)
+export async function listTeam({ all = false } = {}) {
+  if (isDemo) return delay(load().team.filter((t) => all || t.visible !== false).sort(bySort))
+  let q = supabase.from('team').select('*').order('sort', { ascending: true })
+  if (!all) q = q.eq('visible', true)
+  const { data, error } = await q
+  // Before the team table is created, show the built-in list instead of an error.
+  if (error) { if (all) throw new Error(error.message); return [...seed.team].sort(bySort) }
+  return data
+}
+export async function saveTeamMember(t) {
+  const row = { ...t, sort: Number(t.sort) || 0 }
+  if (isDemo) return upsertLocal('team', row)
+  if (String(row.id || '').startsWith('t-')) delete row.id
+  return unwrap(await supabase.from('team').upsert(row).select().single())
+}
+export async function deleteTeamMember(id) {
+  if (isDemo) return removeLocal('team', id)
+  return unwrap(await supabase.from('team').delete().eq('id', id))
 }
 
 /* ------------------------------------------------------------------ donations */

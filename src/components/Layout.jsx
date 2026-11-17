@@ -8,6 +8,7 @@ import NewsletterForm from './NewsletterForm.jsx'
 
 const NAV = [
   { to: '/about', label: 'About us' },
+  { to: '/leadership', label: 'Leadership' },
   { to: '/programmes', label: 'What we do' },
   { to: '/campaigns/dairy-herd', label: 'Dairy appeal' },
   { to: '/sponsor', label: 'Sponsor a child' },
@@ -135,6 +136,7 @@ function Footer() {
           <h3>Explore</h3>
           <ul>
             <li><Link to="/about">About us</Link></li>
+            <li><Link to="/leadership">Our leadership</Link></li>
             <li><Link to="/programmes">What we do</Link></li>
             <li><Link to="/campaigns">Appeals</Link></li>
             <li><Link to="/stories">Stories</Link></li>

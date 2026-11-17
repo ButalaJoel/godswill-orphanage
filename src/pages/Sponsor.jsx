@@ -53,7 +53,7 @@ export default function Sponsor() {
             </div>
           ) : (
             <div className="match">
-              <img src="/images/art-smiling-boy-sm.webp" alt="" width="220" height="220" loading="lazy" />
+              <img className="match__photo" src="/images/caregiver-and-baby-sm.webp" alt="A caregiver holding a baby in our care" width="220" height="220" loading="lazy" />
               <div>
                 <h3>Start with {money(monthly)} a month</h3>
                 <p>Set up your monthly gift with PayPal. We’ll email you within a week with your child’s first name, photo and story.</p>

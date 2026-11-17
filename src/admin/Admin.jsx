@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, Link, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, HandCoins, Megaphone, Newspaper, Images, Baby, Inbox, Mail, Settings as Cog, LogOut, ExternalLink, Menu, X } from 'lucide-react'
+import { LayoutDashboard, HandCoins, Megaphone, Newspaper, Images, Baby, Inbox, Mail, Settings as Cog, LogOut, ExternalLink, Menu, X, UsersRound } from 'lucide-react'
 import { getUser, signIn, signOut, sendPasswordReset, isDemo, listMessages } from '../lib/api.js'
 import { useDocumentTitle } from '../lib/hooks.jsx'
 import { ToastProvider } from './kit.jsx'
 import Overview from './Overview.jsx'
 import Donations from './Donations.jsx'
-import { Campaigns, Stories, Gallery, Children } from './Content.jsx'
+import { Campaigns, Stories, Gallery, Children, Team } from './Content.jsx'
 import { Messages, Subscribers } from './Inbox.jsx'
 import Settings from './Settings.jsx'
 import '../styles/admin.css'
@@ -51,6 +51,7 @@ const NAV = [
   { to: 'stories', label: 'Stories', icon: Newspaper },
   { to: 'gallery', label: 'Gallery', icon: Images },
   { to: 'children', label: 'Sponsorship', icon: Baby },
+  { to: 'team', label: 'Team', icon: UsersRound },
   { to: 'messages', label: 'Inbox', icon: Inbox, badge: true },
   { to: 'subscribers', label: 'Subscribers', icon: Mail },
   { to: 'settings', label: 'Settings', icon: Cog },
@@ -111,6 +112,7 @@ export default function Admin() {
               <Route path="stories" element={<Stories />} />
               <Route path="gallery" element={<Gallery />} />
               <Route path="children" element={<Children />} />
+              <Route path="team" element={<Team />} />
               <Route path="messages" element={<Messages onChange={(n) => setUnread(n)} />} />
               <Route path="subscribers" element={<Subscribers />} />
               <Route path="settings" element={<Settings />} />

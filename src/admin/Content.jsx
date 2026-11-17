@@ -3,6 +3,7 @@ import { Plus, Pencil, ExternalLink, Trash2 } from 'lucide-react'
 import {
   listCampaigns, saveCampaign, deleteCampaign, listStories, saveStory, deleteStory,
   listGallery, saveGalleryItem, deleteGalleryItem, listChildren, saveChild, deleteChild,
+  listTeam, saveTeamMember, deleteTeamMember,
 } from '../lib/api.js'
 import { useAsync } from '../lib/hooks.jsx'
 import { money } from '../config/site.js'
@@ -268,6 +269,58 @@ export function Children() {
               {T('Sponsor name (private)', edit.sponsor_name, set('sponsor_name'))}
             </div>
             {T('Sponsor email (private)', edit.sponsor_email, set('sponsor_email'), { type: 'email' })}
+            {Toggle('Show on the website', edit.visible, set('visible'))}
+          </form>
+        )}
+      </Drawer>
+    </div>
+  )
+}
+
+/* ================================================================ team (leadership page) */
+export function Team() {
+  const { data, error, reload } = useAsync(() => listTeam({ all: true }), [])
+  const [edit, setEdit] = useState(null)
+  const toast = useToast()
+  const set = (k) => (v) => setEdit((e) => ({ ...e, [k]: v }))
+  async function save(e) {
+    e.preventDefault()
+    try { await saveTeamMember(edit); toast('Saved'); setEdit(null); reload() } catch (x) { toast(x.message, 'err') }
+  }
+  return (
+    <div>
+      <div className="a-head">
+        <h1 className="a-title">Team</h1>
+        <button className="btn btn--sm" onClick={() => setEdit({ name: '', role: '', title: '', bio: '', photo: '', sort: (data?.length || 0) + 1, visible: true })}><Plus size={16} /> Add a person</button>
+      </div>
+      <p className="muted">People shown on the Leadership page, in this order. Square, well-lit head-and-shoulders photos work best.</p>
+      {error && <div className="notice notice--err">The team table isn’t set up yet. Run the Team SQL in Supabase (see README), then refresh.</div>}
+      {data?.length ? (
+        <div className="cards cards--kids">
+          {data.map((t) => (
+            <article key={t.id} className="acard">
+              {t.photo ? <img src={t.photo} alt="" /> : <div className="acard__noimg">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>}
+              <div className="acard__body">
+                <h3>{t.name} {!t.visible && <span className="pill">hidden</span>}</h3>
+                <p className="muted" style={{ margin: 0 }}>{t.role}</p>
+                <div className="acard__actions">
+                  <button className="btn btn--sm btn--ghost" onClick={() => setEdit(t)}><Pencil size={15} /> Edit</button>
+                  <Confirm text={`Remove ${t.name} from the Leadership page?`} onYes={async () => { await deleteTeamMember(t.id); toast('Removed'); reload() }} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : !error && <Empty title="No team members yet">Add the people who lead the foundation.</Empty>}
+      <Drawer title={edit?.id ? 'Edit person' : 'Add a person'} open={!!edit} onClose={() => setEdit(null)} footer={<><button className="btn btn--ghost" onClick={() => setEdit(null)}>Cancel</button><button className="btn" form="team-form">Save</button></>}>
+        {edit && (
+          <form id="team-form" onSubmit={save}>
+            {T('Full name', edit.name, set('name'), { required: true })}
+            {T('Position', edit.role, set('role'), { required: true, placeholder: 'e.g. Director of Programmes and Projects' })}
+            {T('Department or second title (optional)', edit.title, set('title'), { placeholder: 'e.g. Executive Director' })}
+            {TA('Responsibilities', edit.bio, set('bio'), { rows: 5 })}
+            <ImageField label="Photo" value={edit.photo} onChange={set('photo')} folder="team" hint="Square photo, face centred." />
+            {T('Order on the page', edit.sort, set('sort'), { type: 'number', min: 0 })}
             {Toggle('Show on the website', edit.visible, set('visible'))}
           </form>
         )}
