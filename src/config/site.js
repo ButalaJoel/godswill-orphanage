@@ -19,7 +19,7 @@ export const SITE = {
   },
 
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/share/1CK8Ljt5RU/',
     instagram: '',
     youtube: '',
   },
