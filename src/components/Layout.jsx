@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle, ChevronDown } from 'lucide-react'
+import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle, ChevronDown, Facebook, Instagram, Youtube } from 'lucide-react'
 import { SITE } from '../config/site.js'
 import { useSettings } from '../lib/hooks.jsx'
 import NewsletterForm from './NewsletterForm.jsx'
@@ -156,6 +156,12 @@ function Header() {
   )
 }
 
+const SOCIAL_LINKS = [
+  ['facebook', 'Facebook', Facebook],
+  ['instagram', 'Instagram', Instagram],
+  ['youtube', 'YouTube', Youtube],
+].filter(([key]) => SITE.social[key])
+
 function Footer() {
   const year = new Date().getFullYear()
   const { pathname } = useLocation()
@@ -209,6 +215,13 @@ function Footer() {
             <li><Mail size={16} /> <a href={`mailto:${SITE.contact.email}`}>Email us</a></li>
             <li><MapPin size={16} /> {SITE.location}</li>
           </ul>
+          {SOCIAL_LINKS.length > 0 && (
+            <ul className="footer-social" aria-label="Follow us">
+              {SOCIAL_LINKS.map(([key, label, Icon]) => (
+                <li key={key}><a href={SITE.social[key]} target="_blank" rel="noreferrer" aria-label={`${SITE.name} on ${label}`}><Icon size={20} /></a></li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
       <div className="wrap footer-base">
