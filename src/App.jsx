@@ -20,10 +20,19 @@ const Admin = lazy(() => import('./admin/Admin.jsx'))
 // The static preview build uses hash URLs; the production build uses clean URLs.
 const Router = import.meta.env.VITE_HASH_ROUTER === '1' ? HashRouter : BrowserRouter
 
+// In the browser. At build time, src/entry-server.jsx wraps AppRoutes in a StaticRouter instead.
 export default function App() {
   return (
     <SettingsProvider>
       <Router>
+        <AppRoutes />
+      </Router>
+    </SettingsProvider>
+  )
+}
+
+export function AppRoutes() {
+  return (
         <Routes>
           <Route path="/admin/*" element={<Suspense fallback={<Loading />}><Admin /></Suspense>} />
           <Route path="/donate" element={<Donate />} />
@@ -50,7 +59,5 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </Router>
-    </SettingsProvider>
   )
 }

@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import { PageHero, Loading } from '../components/ui.jsx'
 import { GiveButton } from '../components/Layout.jsx'
 import { listTeam } from '../lib/api.js'
-import { useAsync, useDocumentTitle } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
 import { SITE } from '../config/site.js'
 
 const initials = (name = '') => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
 
 export default function Leadership() {
   useDocumentTitle('Our leadership', `Meet the leadership team of ${SITE.name}, a Christian charity caring for orphans and vulnerable children in Kiboga, Uganda.`)
-  const { data, loading } = useAsync(() => listTeam(), [])
+  const { data, loading } = useAsync(() => listTeam(), [], preloaded('team'))
   const [lead, ...rest] = data || []
 
   return (

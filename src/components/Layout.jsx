@@ -70,9 +70,11 @@ export function GiveButton({ size, children = 'Donate', to = '/donate', classNam
 
 function Announcement() {
   const { settings } = useSettings()
-  const [hidden, setHidden] = useState(() => {
-    try { return sessionStorage.getItem('gw-ann-hide') === '1' } catch { return false }
-  })
+  const [hidden, setHidden] = useState(false)
+  // Read after the first render so the browser's first render matches the prerendered page.
+  useEffect(() => {
+    try { if (sessionStorage.getItem('gw-ann-hide') === '1') setHidden(true) } catch { /* storage unavailable */ }
+  }, [])
   if (!settings?.announcement || hidden) return null
   return (
     <div className="announce">
@@ -95,6 +97,9 @@ function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [top, setTop] = useState(0)
   const [menu, setMenu] = useState(null)
+  // The mobile drawer is placed on document.body, which only exists in the browser.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const headerRef = useRef(null)
   const { pathname } = useLocation()
   useEffect(() => { setOpen(false); setMenu(null) }, [pathname])
@@ -142,7 +147,7 @@ function Header() {
         </div>
       </div>
       {/* Rendered outside the header: the header's blur effect would otherwise squeeze the menu to the header's height. */}
-      {createPortal(
+      {mounted && createPortal(
         <div id="drawer" className={`drawer ${open ? 'is-open' : ''}`} hidden={!open} style={{ top }}>
           <nav aria-label="Mobile">
             {NAV.map((n) => <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</NavLink>)}

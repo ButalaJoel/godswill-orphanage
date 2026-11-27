@@ -3,14 +3,14 @@ import { Link, useParams } from 'react-router-dom'
 import { PageHero, Markdown, Loading, ErrorNote, Lightbox } from '../components/ui.jsx'
 import { GiveButton } from '../components/Layout.jsx'
 import { listStories, getStory, listGallery } from '../lib/api.js'
-import { useAsync, useDocumentTitle } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
 import { StoryCard } from './Home.jsx'
 import { ShareButtons } from './Campaign.jsx'
 import NotFound from './NotFound.jsx'
 
 export function Stories() {
   useDocumentTitle('Stories', 'News and stories from The Legacy of Love Global Foundation in Kiboga, Uganda.')
-  const { data, loading, error } = useAsync(() => listStories(), [])
+  const { data, loading, error } = useAsync(() => listStories(), [], preloaded('stories'))
   const [cat, setCat] = useState('All')
   const cats = useMemo(() => ['All', ...new Set((data || []).map((s) => s.category).filter(Boolean))], [data])
   const shown = (data || []).filter((s) => cat === 'All' || s.category === cat)
@@ -36,9 +36,9 @@ export function Stories() {
 
 export function Story() {
   const { slug } = useParams()
-  const { data: s, loading, error } = useAsync(() => getStory(slug), [slug])
-  const more = useAsync(() => listStories(), [])
-  useDocumentTitle(s?.title || 'Story', s?.excerpt)
+  const { data: s, loading, error } = useAsync(() => getStory(slug), [slug], preloaded('stories')?.find((x) => x.slug === slug))
+  const more = useAsync(() => listStories(), [], preloaded('stories'))
+  useDocumentTitle(s?.title || 'Story', s?.excerpt, s?.cover)
   if (loading) return <div className="wrap section"><Loading /></div>
   if (error) return <div className="wrap section"><ErrorNote error={error} /></div>
   if (!s || s.published === false) return <NotFound />
@@ -90,7 +90,7 @@ function StoryGallery({ images }) {
 
 export function Gallery() {
   useDocumentTitle('Gallery', 'Photos of the children, team and programmes at The Legacy of Love Global Foundation.')
-  const { data, loading, error } = useAsync(() => listGallery(), [])
+  const { data, loading, error } = useAsync(() => listGallery(), [], preloaded('gallery'))
   const [cat, setCat] = useState('All')
   const [idx, setIdx] = useState(null)
   const cats = useMemo(() => ['All', ...new Set((data || []).map((g) => g.category).filter(Boolean))], [data])

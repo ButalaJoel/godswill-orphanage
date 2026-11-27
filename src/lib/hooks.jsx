@@ -2,15 +2,25 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { getSettings } from './api.js'
 import { IMPACT_TIERS } from '../config/site.js'
 
-export function useAsync(fn, deps = []) {
-  const [state, set] = useState({ data: null, loading: true, error: null })
+// Content baked into a prerendered page at build time (see scripts/prerender.mjs). The page starts with it, so the
+// first render in the browser matches the HTML that was sent, then refreshes from the database as usual.
+export function preloaded(key) {
+  const store = typeof window === 'undefined' ? globalThis.__LOL_DATA__ : window.__LOL_DATA__
+  return store ? store[key] : undefined
+}
+
+// `initial`: data to start with (from preloaded()); without it the hook starts in the loading state.
+export function useAsync(fn, deps = [], initial) {
+  const [state, set] = useState(() => (initial !== undefined ? { data: initial, loading: false, error: null } : { data: null, loading: true, error: null }))
   const alive = useRef(true)
   const run = useCallback(() => {
-    set((s) => ({ ...s, loading: true, error: null }))
+    // Keep showing preloaded data while refreshing, instead of flashing the loading state.
+    set((s) => (s.data != null ? s : { ...s, loading: true, error: null }))
     return Promise.resolve()
       .then(fn)
       .then((data) => alive.current && set({ data, loading: false, error: null }))
-      .catch((error) => alive.current && set({ data: null, loading: false, error }))
+      // A failed refresh keeps the content already on screen; only a first load shows the error.
+      .catch((error) => alive.current && set((s) => (s.data != null ? { ...s, loading: false } : { data: null, loading: false, error })))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
   useEffect(() => {
@@ -23,7 +33,7 @@ export function useAsync(fn, deps = []) {
 
 const SettingsCtx = createContext({ settings: null, tiers: IMPACT_TIERS, reload: () => {} })
 export function SettingsProvider({ children }) {
-  const { data, reload } = useAsync(getSettings, [])
+  const { data, reload } = useAsync(getSettings, [], preloaded('settings'))
   const tiers = Array.isArray(data?.impact_tiers) && data.impact_tiers.length ? data.impact_tiers : IMPACT_TIERS
   return <SettingsCtx.Provider value={{ settings: data, tiers, reload }}>{children}</SettingsCtx.Provider>
 }
@@ -35,11 +45,19 @@ function setMeta(attr, key, value) {
   if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m) }
   m.setAttribute('content', value)
 }
+export const pageTitle = (title) => {
+  const base = 'The Legacy of Love Global Foundation'
+  return title ? `${title} | ${base}` : `${base} | Orphanage and children's charity in Kiboga, Uganda`
+}
+
 // Sets each page's title, description and address for Google and for link previews.
-export function useDocumentTitle(title, description) {
+// At build time (no window) it records them instead, so the prerender step can write them into the page's HTML.
+export function useDocumentTitle(title, description, image) {
+  if (typeof window === 'undefined' && globalThis.__LOL_HEAD__) {
+    Object.assign(globalThis.__LOL_HEAD__, { title: pageTitle(title), description: description || DEFAULT_DESCRIPTION, image: image || null })
+  }
   useEffect(() => {
-    const base = 'The Legacy of Love Global Foundation'
-    const fullTitle = title ? `${title} | ${base}` : `${base} | Orphanage and children's charity in Kiboga, Uganda`
+    const fullTitle = pageTitle(title)
     const desc = description || DEFAULT_DESCRIPTION
     const site = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '')
     const url = site + window.location.pathname

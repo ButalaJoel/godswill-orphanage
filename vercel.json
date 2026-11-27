@@ -1,5 +1,6 @@
 {
-  "rewrites": [{ "source": "/((?!api/|images/|brand/|assets/|favicon|apple-touch-icon|robots.txt|sitemap.xml).*)", "destination": "/index.html" }],
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/((?!api/|images/|brand/|assets/|favicon|apple-touch-icon|robots.txt|sitemap.xml).*)", "destination": "/200.html" }],
   "headers": [
     { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/(.*)", "headers": [

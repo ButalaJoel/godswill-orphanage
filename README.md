@@ -1,6 +1,6 @@
 # The Legacy of Love Global Foundation — website, donations and staff dashboard
 
-Website: **thelegacyofloveglobalfoundation.org**
+Website: **www.thelegacyofloveglobalfoundation.org**
 React (Vite) site + staff dashboard, Supabase database, and payment functions on Vercel.
 
 ```powershell
@@ -9,6 +9,28 @@ npm run dev        # http://localhost:5173 — dashboard at /admin
 ```
 
 Without any keys the site runs in **demo mode**: built-in content, and the dashboard saves to your browser only.
+
+## Status (19 Nov 2026)
+
+**Live:** https://www.thelegacyofloveglobalfoundation.org (Vercel, domain bought on Porkbun). The non-www and http addresses forward to www.
+
+**Done**
+- Database (Supabase org "The Legacy of Love", project `legacy-of-love`), staff login, leadership table with 4 leaders
+- Desktop menu grouped into About ▾ / Our work ▾ so it fits on laptops; the mobile ☰ lists every page
+- SEO: page titles and descriptions, sitemap, robots.txt, NGO structured data
+- Google Search Console: domain verified, sitemap submitted (17 pages), indexing requested for home, donate, about, leadership, sponsor, dairy appeal, programmes and contact
+- Google Business Profile: "The Legacy of Love Global Foundation", category Orphanage, service areas Kiboga and Kyankwanzi, address hidden for the children's safety
+
+**Search Console notes**
+- "Page with redirect" (3 pages) is expected: those are the http, non-www and http-www addresses. Nothing to fix; don't click Validate fix.
+- "URL is unknown to Google" on a new page just means it hasn't been crawled yet.
+
+**Next**
+- In about a week, search `site:thelegacyofloveglobalfoundation.org` on Google
+- Business Profile: verify when Google asks, add the logo and a cover photo, add the secondary categories Charity and Non-profit organization, find out where the building photo came from
+- PayPal keys (sandbox, then live), the Mobile Money gateway keys, and bank and MoMo details in Settings
+- Google for Nonprofits, then Ad Grants (about $10k a month of free search ads; needs the NGO registration documents)
+- Confirm the founder's name spelling, the real dairy goal, the NGO registration number and social links
 
 ---
 
@@ -72,6 +94,18 @@ The gateway company covers both MTN and Airtel with one set of keys.
 4. Until then, enter the foundation's MoMo merchant numbers in **/admin → Settings → Mobile Money numbers**. Donors send to those numbers, and the gifts show as *pending* for staff to confirm.
 
 ---
+
+## Prerendering (how pages reach Google, AI search and WhatsApp previews)
+
+`npm run build` does three things, the same way as the Peacock Paints site:
+1. `vite build`: the normal browser app.
+2. `vite build --ssr src/entry-server.jsx`: a copy of the pages that can run in Node.
+3. `node scripts/prerender.mjs`: reads the published content from Supabase, then writes a real HTML file for every public page (`dist/about/index.html`…) with its text, title, description, canonical address and share image already inside. The browser then attaches React to that HTML (hydration).
+
+- **Not prerendered:** `/admin`, plus `/donate`, which gets the right title and share tags but starts empty because the form depends on the link's `?amount=`. Unknown addresses get `200.html`, an empty app shell marked noindex.
+- **Share images:** WhatsApp needs JPG/PNG, so a page image `/images/x.webp` uses `/images/og/x.jpg` when it exists.
+- **New stories or appeals** added in the dashboard work straight away, but they are only prerendered and added to the sitemap at the next deploy. Redeploy in Vercel after publishing one.
+- `npm run build:spa` builds the plain app without prerendering, as a fallback.
 
 ## How payments work
 

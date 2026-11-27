@@ -82,6 +82,14 @@
 /* ================================================================ hero */
 .hero { position: relative; min-height: min(88vh, 820px); display: grid; align-items: center; overflow: hidden; background: var(--teal-900); color: #fff; }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+/* Hero entrance: CSS only, so it runs on the prerendered page before JavaScript loads. */
+.hero__img--in { animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise--tilt { animation-name: rise-tilt; animation-duration: 0.9s; }
+@keyframes hero-zoom { from { transform: scale(1.12); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } }
+@keyframes rise-tilt { from { opacity: 0; transform: translateY(40px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__img--in, .rise { animation: none; } }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 47, 46, 0.92) 0%, rgba(6, 47, 46, 0.72) 42%, rgba(6, 47, 46, 0.15) 75%), linear-gradient(0deg, rgba(6, 47, 46, 0.5), transparent 40%); }
 .hero__in { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 7vw, 96px); }
 .hero h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.6rem); max-width: 14ch; margin-bottom: 0.4em; }

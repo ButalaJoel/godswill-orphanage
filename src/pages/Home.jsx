@@ -1,38 +1,39 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { HandHeart, Church, Megaphone } from 'lucide-react'
 import { GiveWidget, Herd, ProgressBar, Counter } from '../components/Giving.jsx'
 import { GiveButton } from '../components/Layout.jsx'
 import { ICONS } from '../components/ui.jsx'
 import { programmes } from '../data/seed.js'
 import { listCampaigns, listStories, listGallery } from '../lib/api.js'
-import { useAsync, useDocumentTitle, useSettings } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, useSettings, preloaded } from '../lib/hooks.jsx'
 import { SITE, money } from '../config/site.js'
 
-const rise = (d = 0) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] } })
+// The hero's entrance is plain CSS (.rise in site.css), so it plays as soon as the prerendered page arrives,
+// before any JavaScript has loaded.
+const rise = (d = 0) => ({ className: 'rise', style: { animationDelay: `${d}s` } })
 
 function Hero({ children }) {
   return (
     <section className="hero">
-      <motion.img
-        className="hero__img" src="/images/hero-sisters.webp" alt="Two smiling sisters at The Legacy of Love Global Foundation in Kiboga"
-        initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+      <img
+        className="hero__img hero__img--in" src="/images/hero-sisters.webp" alt="Two smiling sisters at The Legacy of Love Global Foundation in Kiboga"
+        fetchpriority="high"
       />
       <div className="hero__shade" />
       <div className="wrap hero__in">
         <div className="hero__copy">
-          <motion.h1 {...rise(0.1)}>A home, a meal and a future for every child in Kiboga.</motion.h1>
-          <motion.p className="hero__lead" {...rise(0.3)}>
+          <h1 {...rise(0.1)}>A home, a meal and a future for every child in Kiboga.</h1>
+          <p {...rise(0.3)} className="hero__lead rise">
             The Legacy of Love Global Foundation cares for {children} orphans and vulnerable children in rural Uganda. Your gift keeps them fed, healthy and in school.
-          </motion.p>
-          <motion.div className="hero__links" {...rise(0.45)}>
+          </p>
+          <div {...rise(0.45)} className="hero__links rise">
             <Link to="/sponsor" className="btn btn--light">Sponsor a child</Link>
             <Link to="/about" className="hero__textlink">Our story</Link>
-          </motion.div>
+          </div>
         </div>
-        <motion.div className="hero__widget" initial={{ opacity: 0, y: 40, rotate: 1.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+        <div className="hero__widget rise rise--tilt" style={{ animationDelay: '0.35s' }}>
           <GiveWidget idPrefix="hero" />
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -220,9 +221,9 @@ export default function Home() {
   useDocumentTitle(null, 'The Legacy of Love Global Foundation cares for 110 orphans and vulnerable children in Kiboga, Uganda. Donate, sponsor a child or give a dairy cow.')
   const { settings } = useSettings()
   const children = settings?.children_in_care || 110
-  const camps = useAsync(() => listCampaigns(), [])
-  const stories = useAsync(() => listStories(), [])
-  const gallery = useAsync(() => listGallery(), [])
+  const camps = useAsync(() => listCampaigns(), [], preloaded('campaigns'))
+  const stories = useAsync(() => listStories(), [], preloaded('stories'))
+  const gallery = useAsync(() => listGallery(), [], preloaded('gallery'))
   const dairy = camps.data?.find((c) => c.slug === 'dairy-herd') || camps.data?.find((c) => c.featured)
   return (
     <>

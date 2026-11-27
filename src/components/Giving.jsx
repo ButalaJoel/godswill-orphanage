@@ -132,7 +132,7 @@ export function Herd({ raised = 0, unitPrice = 800, goal = 16000 }) {
   const [ref, inView] = useInView({ threshold: 0.35 })
   const total = Math.min(40, Math.max(1, Math.round(goal / unitPrice)))
   const funded = raised / unitPrice
-  const [shown, setShown] = useState(prefersReducedMotion() ? funded : 0)
+  const [shown, setShown] = useState(0)
   useEffect(() => {
     if (!inView || prefersReducedMotion()) { if (inView) setShown(funded); return }
     let raf, start
@@ -160,9 +160,10 @@ export function Herd({ raised = 0, unitPrice = 800, goal = 16000 }) {
 }
 
 /* ------------------------------------------------------------------ counter */
+// Starts at the real number (so it is in the page's HTML for search engines), then counts up when it comes into view.
 export function Counter({ to, prefix = '', suffix = '', duration = 1200 }) {
   const [ref, inView] = useInView({ threshold: 0.6 })
-  const [n, setN] = useState(prefersReducedMotion() ? to : 0)
+  const [n, setN] = useState(to)
   useEffect(() => {
     if (!inView) return
     if (prefersReducedMotion()) { setN(to); return }

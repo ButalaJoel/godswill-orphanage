@@ -4,7 +4,7 @@ import { GiveButton } from '../components/Layout.jsx'
 import { ProgressBar } from '../components/Giving.jsx'
 import { programmes } from '../data/seed.js'
 import { listCampaigns } from '../lib/api.js'
-import { useAsync, useDocumentTitle } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
 
 export default function Programmes() {
   useDocumentTitle('What we do', 'Nutrition, education, health, women empowerment and capacity building in Kiboga, Uganda.')
@@ -41,7 +41,7 @@ export default function Programmes() {
 
 export function Campaigns() {
   useDocumentTitle('Appeals', 'Current fundraising appeals at The Legacy of Love Global Foundation.')
-  const { data, loading, error } = useAsync(() => listCampaigns(), [])
+  const { data, loading, error } = useAsync(() => listCampaigns(), [], preloaded('campaigns'))
   return (
     <>
       <PageHero title="Current appeals" intro="Specific needs you can help meet right now. Every gift is used for the appeal you choose." />

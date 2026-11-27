@@ -1,13 +1,13 @@
 import { PageHero, MessageForm, Loading } from '../components/ui.jsx'
 import { GiveButton } from '../components/Layout.jsx'
 import { listChildren } from '../lib/api.js'
-import { useAsync, useDocumentTitle } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
 import { SITE, money } from '../config/site.js'
 import { BookOpen, Soup, HeartPulse, Shirt } from 'lucide-react'
 
 export default function Sponsor() {
-  useDocumentTitle('Sponsor a child', `Sponsor a child at The Legacy of Love Global Foundation for ${money(SITE.sponsorshipMonthly)} a month.`)
-  const { data: kids, loading } = useAsync(() => listChildren(), [])
+  useDocumentTitle('Sponsor a child', `Sponsor a child at The Legacy of Love Global Foundation for ${money(SITE.sponsorshipMonthly)} a month.`, '/images/caregiver-and-baby.webp')
+  const { data: kids, loading } = useAsync(() => listChildren(), [], preloaded('children'))
   const monthly = SITE.sponsorshipMonthly
   const waiting = (kids || []).filter((k) => k.status !== 'sponsored')
   return (

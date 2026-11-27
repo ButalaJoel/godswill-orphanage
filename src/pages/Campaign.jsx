@@ -1,19 +1,23 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, Share2, Copy, Check } from 'lucide-react'
 import { GiveWidget, Herd, ProgressBar } from '../components/Giving.jsx'
 import { Markdown, Loading, ErrorNote } from '../components/ui.jsx'
 import { getCampaign, listStories } from '../lib/api.js'
-import { useAsync, useDocumentTitle } from '../lib/hooks.jsx'
-import { money } from '../config/site.js'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
+import { SITE, money } from '../config/site.js'
 import { StoryCard } from './Home.jsx'
 import NotFound from './NotFound.jsx'
 
 export function ShareButtons({ title, text, url: shareUrl }) {
   const [copied, setCopied] = useState(false)
-  const url = shareUrl || (typeof window !== 'undefined' ? window.location.href : '')
+  const { pathname } = useLocation()
+  // Built from the site address so the prerendered page and the browser produce the same links.
+  const url = shareUrl || String(SITE.url).replace(/\/$/, '') + pathname
   const enc = encodeURIComponent
-  const native = typeof navigator !== 'undefined' && navigator.share
+  // The phone's own share sheet is only known in the browser, so it appears after the first render.
+  const [native, setNative] = useState(false)
+  useEffect(() => { setNative(typeof navigator !== 'undefined' && !!navigator.share) }, [])
   return (
     <div className="share">
       {native && <button className="btn btn--ghost btn--sm" onClick={() => navigator.share({ title, text, url }).catch(() => {})}><Share2 size={16} /> Share</button>}
@@ -47,9 +51,9 @@ function Faq({ items }) {
 
 export default function Campaign() {
   const { slug } = useParams()
-  const { data: c, loading, error } = useAsync(() => getCampaign(slug), [slug])
-  const related = useAsync(() => listStories(), [])
-  useDocumentTitle(c?.title || 'Appeal', c?.summary)
+  const { data: c, loading, error } = useAsync(() => getCampaign(slug), [slug], preloaded('campaignsAll')?.find((x) => x.slug === slug))
+  const related = useAsync(() => listStories(), [], preloaded('stories'))
+  useDocumentTitle(c?.title || 'Appeal', c?.summary, c?.image)
   if (loading) return <div className="wrap section"><Loading /></div>
   if (error) return <div className="wrap section"><ErrorNote error={error} /></div>
   if (!c) return <NotFound />

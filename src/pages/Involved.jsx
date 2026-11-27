@@ -66,7 +66,7 @@ export function GetInvolved() {
         <div className="wrap measure-center">
           <h2>Spread the word</h2>
           <p className="lead">Awareness is key. Share The Legacy of Love Global Foundation with your friends, family and church — every share can lead to a meal, a school term or a cow.</p>
-          <ShareButtons title="The Legacy of Love Global Foundation" text="The Legacy of Love Global Foundation cares for 110 orphans in Kiboga, Uganda. Help them here:" url={window.location.origin} />
+          <ShareButtons title="The Legacy of Love Global Foundation" text="The Legacy of Love Global Foundation cares for 110 orphans in Kiboga, Uganda. Help them here:" url={SITE.url} />
         </div>
       </section>
     </>

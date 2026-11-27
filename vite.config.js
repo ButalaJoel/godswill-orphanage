@@ -18,13 +18,14 @@ function seoFiles(site) {
   }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const site = (env.VITE_SITE_URL || 'https://www.thelegacyofloveglobalfoundation.org').replace(/\/$/, '')
   process.env.VITE_SITE_URL = site // makes %VITE_SITE_URL% in index.html resolve
   return {
-    plugins: [react(), seoFiles(site)],
-    build: {
+    plugins: [react(), ...(isSsrBuild ? [] : [seoFiles(site)])],
+    // The build-time renderer (src/entry-server.jsx) is a single file for Node, so it skips the browser chunking.
+    build: isSsrBuild ? {} : {
       rollupOptions: {
         output: {
           manualChunks: {
