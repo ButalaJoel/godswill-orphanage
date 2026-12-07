@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
     "build:spa": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "maintenance:on": "node scripts/maintenance.mjs on",
+    "maintenance:off": "node scripts/maintenance.mjs off"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.1.0",
