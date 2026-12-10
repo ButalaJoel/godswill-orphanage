@@ -61,7 +61,7 @@ export const campaigns = [
     id: 'c-dairy',
     slug: 'dairy-herd',
     title: 'Build the dairy herd',
-    summary: 'Help us sustain 110 orphans by giving dairy cows. One cow costs $800 and produces about $100 of milk every month.',
+    summary: 'Help us sustain more than 100 orphans by giving dairy cows. One cow costs $800 and produces about $100 of milk every month.',
     body: `The Legacy of Love Global Foundation, established in 2016, works to transform the lives of HIV/AIDS orphans and vulnerable children in Kiboga – Kyankwanzi. We are raising funds for dairy cows. These cows are not just animals; they are a lifeline, offering a sustainable source of nutrition and income to cover the children's essential needs.
 
 For $800, one dairy cow can be bought. It produces about $100 worth of milk every month — enough to cover the yearly expenses of an orphan, including food, housing, clothes and schooling.

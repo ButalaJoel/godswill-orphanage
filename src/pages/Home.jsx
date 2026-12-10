@@ -5,14 +5,14 @@ import { GiveButton } from '../components/Layout.jsx'
 import { ICONS } from '../components/ui.jsx'
 import { programmes } from '../data/seed.js'
 import { listCampaigns, listStories, listGallery } from '../lib/api.js'
-import { useAsync, useDocumentTitle, useSettings, preloaded } from '../lib/hooks.jsx'
+import { useAsync, useDocumentTitle, preloaded } from '../lib/hooks.jsx'
 import { SITE, money } from '../config/site.js'
 
 // The hero's entrance is plain CSS (.rise in site.css), so it plays as soon as the prerendered page arrives,
 // before any JavaScript has loaded.
 const rise = (d = 0) => ({ className: 'rise', style: { animationDelay: `${d}s` } })
 
-function Hero({ children }) {
+function Hero() {
   return (
     <section className="hero">
       <img
@@ -24,7 +24,7 @@ function Hero({ children }) {
         <div className="hero__copy">
           <h1 {...rise(0.1)}>A home, a meal and a future for every child in Kiboga.</h1>
           <p {...rise(0.3)} className="hero__lead rise">
-            The Legacy of Love Global Foundation cares for {children} orphans and vulnerable children in rural Uganda. Your gift keeps them fed, healthy and in school.
+            The Legacy of Love Global Foundation cares for orphans and vulnerable children in rural Uganda. Your gift keeps them fed, healthy and in school.
           </p>
           <div {...rise(0.45)} className="hero__links rise">
             <Link to="/sponsor" className="btn btn--light">Sponsor a child</Link>
@@ -39,11 +39,11 @@ function Hero({ children }) {
   )
 }
 
-function Facts({ children }) {
+function Facts() {
   return (
     <section className="facts" aria-label="At a glance">
       <div className="wrap facts__in">
-        <div className="fact"><span className="fact__n"><Counter to={children} /></span><span className="fact__l">children in our care</span></div>
+        <div className="fact"><span className="fact__n"><Counter to={100} suffix="+" /></span><span className="fact__l">children in our care</span></div>
         <div className="fact"><span className="fact__n"><Counter to={2} /></span><span className="fact__l">districts: Kiboga and Wakiso</span></div>
         <div className="fact"><span className="fact__n">$38</span><span className="fact__l">sponsors a child for a month</span></div>
         <div className="fact"><span className="fact__n">$800</span><span className="fact__l">buys a dairy cow for the home</span></div>
@@ -247,17 +247,15 @@ function WaysToHelp() {
 }
 
 export default function Home() {
-  useDocumentTitle(null, 'The Legacy of Love Global Foundation is a humanitarian organisation inspired by Christian values, caring for 110 orphans and vulnerable children in Uganda. Donate, sponsor a child or give a dairy cow.')
-  const { settings } = useSettings()
-  const children = settings?.children_in_care || 110
+  useDocumentTitle(null, 'The Legacy of Love Global Foundation is a humanitarian organisation inspired by Christian values, caring for more than 100 orphans and vulnerable children in Uganda. Donate, sponsor a child or give a dairy cow.')
   const camps = useAsync(() => listCampaigns(), [], preloaded('campaigns'))
   const stories = useAsync(() => listStories(), [], preloaded('stories'))
   const gallery = useAsync(() => listGallery(), [], preloaded('gallery'))
   const dairy = camps.data?.find((c) => c.slug === 'dairy-herd') || camps.data?.find((c) => c.featured)
   return (
     <>
-      <Hero children={children} />
-      <Facts children={children} />
+      <Hero />
+      <Facts />
       <Intro />
       <Programmes />
       <DairyBand campaign={dairy} />
