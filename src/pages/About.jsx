@@ -14,7 +14,7 @@ export default function About() {
   ]
   return (
     <>
-      <PageHero title="We exist so no child in Kiboga grows up alone." intro="The Legacy of Love Global Foundation is a Christian charity protecting, feeding and educating orphans and vulnerable children in rural Uganda." image="/images/community-gathering.webp" />
+      <PageHero title="We exist so no child grows up alone." intro="The Legacy of Love Global Foundation is a Christian charity protecting, feeding and educating orphans and vulnerable children in rural Uganda." image="/images/community-gathering.webp" />
 
       <section className="section">
         <div className="wrap split">
@@ -64,7 +64,7 @@ export default function About() {
             </div>
           </div>
           <div className="map-frame">
-            <iframe title="Map of Kiboga District, Uganda" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=31.6%2C0.75%2C32.0%2C1.05&layer=mapnik&marker=0.916%2C31.774" />
+            <iframe title="Map showing Lwamata, Kiboga District, Uganda" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=31.70%2C0.80%2C31.94%2C0.98&layer=mapnik&marker=0.8875%2C31.8192" />
           </div>
         </div>
       </section>

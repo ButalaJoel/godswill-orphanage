@@ -6,7 +6,8 @@ export const SITE = {
   tagline: 'A home, a meal and a future for the children of Kiboga.',
   founded: 2016,
   founder: 'Bazatsida Misheri',
-  location: 'Rwamata, Kiboga District, Uganda',
+  location: 'Lwamata, Kiboga District, Uganda',
+  poBox: 'P.O. Box 570378',
   url: import.meta.env.VITE_SITE_URL || 'https://www.thelegacyofloveglobalfoundation.org',
 
   contact: {

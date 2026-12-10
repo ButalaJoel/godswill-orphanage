@@ -490,3 +490,8 @@
 
 /* The full email address in the footer wraps instead of overflowing on narrow screens. */
 .foot__email { overflow-wrap: break-word; }
+
+/* Outreach photo on the Leadership page */
+.outreach-photo { margin: clamp(48px, 7vw, 80px) 0 0; }
+.outreach-photo img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 62%; border-radius: var(--r-lg); }
+.outreach-photo figcaption { margin-top: 12px; color: var(--ink-soft); font-size: 0.95rem; }

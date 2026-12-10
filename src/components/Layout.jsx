@@ -218,7 +218,7 @@ function Footer() {
           <ul className="footer-contact">
             <li><Phone size={16} /> <a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a></li>
             <li><Mail size={16} /> <a className="foot__email" href={`mailto:${SITE.contact.email}`}>{SITE.contact.email.split('@')[0]}@<wbr />{SITE.contact.email.split('@')[1]}</a></li>
-            <li><MapPin size={16} /> {SITE.location}</li>
+            <li><MapPin size={16} /> <span>{SITE.location}<br />{SITE.poBox}</span></li>
           </ul>
           {SOCIAL_LINKS.length > 0 && (
             <ul className="footer-social" aria-label="Follow us">

@@ -19,8 +19,8 @@ export const programmes = [
     title: 'Nutrition',
     icon: 'Soup',
     image: img('cooking-meals'),
-    summary: 'Balanced daily meals for children from the poorest homes in Rwamata, Kiboga.',
-    body: 'We run feeding programmes for children in Rwamata, Kiboga, Uganda. Balanced nutrition gives children from poor backgrounds the energy to learn, play and prepare for their future. Meals are cooked on site by caregivers and shared together every day.',
+    summary: 'Balanced daily meals for children from the poorest homes in Lwamata, Kiboga.',
+    body: 'We run feeding programmes for children in Lwamata, Kiboga, Uganda. Balanced nutrition gives children from poor backgrounds the energy to learn, play and prepare for their future. Meals are cooked on site by caregivers and shared together every day.',
   },
   {
     slug: 'education',
@@ -36,7 +36,7 @@ export const programmes = [
     icon: 'HeartPulse',
     image: img('feeding-little-ones'),
     summary: 'Working with local health centres so every child can see a nurse when they need one.',
-    body: 'To improve equitable access to quality health care, we have partnered with the local health centres in Rwamata, Kiboga District, to provide care for the children and the wider community.',
+    body: 'To improve equitable access to quality health care, we have partnered with the local health centres in Lwamata, Kiboga District, to provide care for the children and the wider community.',
   },
   {
     slug: 'women-empowerment',
@@ -186,6 +186,8 @@ export const gallery = [
   g('cow-and-calf', 'Cow and calf grazing', 'Dairy'),
   g('fetching-water', 'Fetching water', 'Water'),
   g('water-source', 'The local water source', 'Water'),
+  g('burundi-outreach-team', 'Our team with partners on an outreach in Burundi', 'Outreach'),
+  g('burundi-outreach-waterfall', 'On outreach in Burundi', 'Outreach'),
   g('building-site', 'Building work at the home', 'Building'),
 ]
 
@@ -194,28 +196,28 @@ export const children = [] // Add sponsorable children from the dashboard (first
 // Leadership — managed from Dashboard → Team once the database table exists.
 export const team = [
   {
-    id: 't-1', sort: 1, visible: true, photo: '',
+    id: 't-1', sort: 1, visible: true, photo: '/images/team/bazatsida-misheri.webp',
     name: 'Bazatsida Misheri',
     role: 'Founder & Chief Executive Officer',
     title: 'Executive Director',
     bio: 'Provides overall strategic leadership and governance of the Foundation. Sets organisational direction and priorities, represents the Foundation before donors, partners and government, and supervises all departments to ensure accountability, compliance and measurable impact for children and families.',
   },
   {
-    id: 't-2', sort: 2, visible: true, photo: '',
+    id: 't-2', sort: 2, visible: true, photo: '/images/team/kabatesi-sylvia.webp',
     name: 'Kabatesi Sylvia',
     role: 'Director of Programmes and Projects',
     title: 'Programmes & Projects',
     bio: 'Leads the design, planning and implementation of the Foundation’s programmes, including education support and community development. Oversees programme budgets, monitoring and evaluation, and prepares progress and impact reports for donors and partners.',
   },
   {
-    id: 't-3', sort: 3, visible: true, photo: '',
+    id: 't-3', sort: 3, visible: true, photo: '/images/team/kamashanyu-olivia.webp',
     name: 'Kamashanyu Olivia',
     role: 'Director of Medical Outreach',
     title: 'Health & Medical Outreach',
     bio: 'Directs the Foundation’s health portfolio, including medical camps, community health initiatives and health awareness campaigns. Builds partnerships with medical professionals and health facilities to extend quality care to children and their communities.',
   },
   {
-    id: 't-4', sort: 4, visible: true, photo: '',
+    id: 't-4', sort: 4, visible: true, photo: '/images/team/kyakwera-alicia.webp',
     name: 'Kyakwera Alicia',
     role: 'Director of Finance and Administration',
     title: 'Finance & Administration',

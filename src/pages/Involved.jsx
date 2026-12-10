@@ -85,7 +85,7 @@ export function Contact() {
               <li><Phone aria-hidden="true" /><div><strong>Call us</strong><a href={SITE.contact.phoneHref}>{SITE.contact.phone}</a></div></li>
               <li><MessageCircle aria-hidden="true" /><div><strong>WhatsApp</strong><a href={`https://wa.me/${SITE.contact.whatsapp}`} target="_blank" rel="noreferrer">Message us on WhatsApp</a></div></li>
               <li><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a></div></li>
-              <li><MapPin aria-hidden="true" /><div><strong>Visit</strong><span>{SITE.location}</span><small className="muted">Visits are by appointment — please contact us first.</small></div></li>
+              <li><MapPin aria-hidden="true" /><div><strong>Visit</strong><span>{SITE.location}</span><span>{SITE.poBox}</span><small className="muted">Visits are by appointment — please contact us first.</small></div></li>
             </ul>
             <p className="muted">Looking to give? <Link to="/donate">Go to the donation page</Link>.</p>
           </div>

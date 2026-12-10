@@ -51,6 +51,10 @@ export default function Leadership() {
               )}
             </>
           )}
+          <figure className="outreach-photo">
+            <img src="/images/burundi-outreach-team.webp" alt="The Legacy of Love Global Foundation team with partners on an outreach in Burundi" loading="lazy" width="1600" height="1200" />
+            <figcaption>Our team with partners on an outreach in Burundi.</figcaption>
+          </figure>
         </div>
       </section>
 
