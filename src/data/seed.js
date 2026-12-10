@@ -196,28 +196,28 @@ export const children = [] // Add sponsorable children from the dashboard (first
 // Leadership — managed from Dashboard → Team once the database table exists.
 export const team = [
   {
-    id: 't-1', sort: 1, visible: true, photo: '/images/team/bazatsida-misheri.webp',
+    id: 't-1', sort: 1, visible: true, photo: '/images/team/bazatsida-misheri-portrait.webp',
     name: 'Bazatsida Misheri',
     role: 'Founder & Chief Executive Officer',
     title: 'Executive Director',
     bio: 'Provides overall strategic leadership and governance of the Foundation. Sets organisational direction and priorities, represents the Foundation before donors, partners and government, and supervises all departments to ensure accountability, compliance and measurable impact for children and families.',
   },
   {
-    id: 't-2', sort: 2, visible: true, photo: '/images/team/kabatesi-sylvia.webp',
+    id: 't-2', sort: 2, visible: true, photo: '/images/team/kabatesi-sylvia-portrait.webp',
     name: 'Kabatesi Sylvia',
     role: 'Director of Programmes and Projects',
     title: 'Programmes & Projects',
     bio: 'Leads the design, planning and implementation of the Foundation’s programmes, including education support and community development. Oversees programme budgets, monitoring and evaluation, and prepares progress and impact reports for donors and partners.',
   },
   {
-    id: 't-3', sort: 3, visible: true, photo: '/images/team/kamashanyu-olivia.webp',
+    id: 't-3', sort: 3, visible: true, photo: '/images/team/kamashanyu-olivia-portrait.webp',
     name: 'Kamashanyu Olivia',
     role: 'Director of Medical Outreach',
     title: 'Health & Medical Outreach',
     bio: 'Directs the Foundation’s health portfolio, including medical camps, community health initiatives and health awareness campaigns. Builds partnerships with medical professionals and health facilities to extend quality care to children and their communities.',
   },
   {
-    id: 't-4', sort: 4, visible: true, photo: '/images/team/kyakwera-alicia.webp',
+    id: 't-4', sort: 4, visible: true, photo: '/images/team/kyakwera-alicia-portrait.webp',
     name: 'Kyakwera Alicia',
     role: 'Director of Finance and Administration',
     title: 'Finance & Administration',

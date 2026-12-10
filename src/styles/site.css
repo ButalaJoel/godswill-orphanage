@@ -280,7 +280,7 @@
 .mv__item { border-top: 4px solid var(--magenta); padding-top: 24px; }
 .mv__item:last-child { border-color: var(--leaf); }
 @media (max-width: 760px) { .mv { grid-template-columns: 1fr; } }
-.values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 28px; }
 .value h3 { color: var(--teal); }
 .value p { color: var(--ink-soft); }
 @media (max-width: 900px) { .values { grid-template-columns: 1fr 1fr; } }
@@ -464,7 +464,7 @@
 
 /* leadership */
 .leader { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; }
-.leader__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: var(--teal-100); }
+.leader__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 24px -16px rgba(6, 47, 46, 0.45); }
 .leader__photo--initials { display: grid; place-items: center; background: linear-gradient(140deg, var(--teal), var(--teal-700)); color: #fff; }
 .leader__photo--initials span { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; letter-spacing: 0.02em; }
 .leader__role { margin: 0 0 4px; color: var(--magenta); font-weight: 700; font-size: 0.95rem; }
@@ -495,3 +495,9 @@
 .outreach-photo { margin: clamp(48px, 7vw, 80px) 0 0; }
 .outreach-photo img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 62%; border-radius: var(--r-lg); }
 .outreach-photo figcaption { margin-top: 12px; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* About: objectives, two columns of numbered items */
+.objectives { margin: 0; padding: 0; list-style: none; counter-reset: obj; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; }
+.objectives li { counter-increment: obj; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; color: var(--ink); }
+.objectives li::before { content: counter(obj); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.9rem; }
+@media (max-width: 760px) { .objectives { grid-template-columns: 1fr; } }
