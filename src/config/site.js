@@ -14,8 +14,8 @@ export const SITE = {
     phoneHref: 'tel:+256763809794',
     // Confirm this number is on WhatsApp before launch.
     whatsapp: '256763809794',
-    email: 'bazatsindamichelleplatine@gmail.com',
-    // Switch to an @thelegacyofloveglobalfoundation.org address once the domain mailbox is set up.
+    email: 'info@thelegacyofloveglobalfoundation.org',
+    // Zoho Mail mailbox on the domain (set up Dec 2026).
   },
 
   social: {

@@ -52,7 +52,7 @@ export function Campaigns() {
             <div className="campaign-grid">
               {data?.map((c) => (
                 <article key={c.id} className="campaign-card">
-                  <Link to={`/campaigns/${c.slug}`} className="campaign-card__img"><img src={c.image} alt="" loading="lazy" /></Link>
+                  <Link to={`/campaigns/${c.slug}`} className="campaign-card__img"><img src={c.image || '/images/happy-faces.webp'} alt="" loading="lazy" /></Link>
                   <div className="campaign-card__body">
                     <h2><Link to={`/campaigns/${c.slug}`}>{c.title}</Link></h2>
                     <p>{c.summary}</p>

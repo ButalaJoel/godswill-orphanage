@@ -125,6 +125,36 @@ function DairyBand({ campaign }) {
   )
 }
 
+// Every other active appeal, so a new one added in the dashboard shows on the homepage too.
+function MoreAppeals({ items }) {
+  if (!items?.length) return null
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div className="section-head section-head--row">
+          <h2>More ways to give</h2>
+          <Link to="/campaigns" className="btn btn--ghost btn--sm">All appeals</Link>
+        </div>
+        <div className="campaign-grid">
+          {items.slice(0, 3).map((c) => (
+            <article key={c.id} className="campaign-card">
+              <Link to={`/campaigns/${c.slug}`} className="campaign-card__img"><img src={c.image || '/images/happy-faces.webp'} alt="" loading="lazy" /></Link>
+              <div className="campaign-card__body">
+                <h3><Link to={`/campaigns/${c.slug}`}>{c.title}</Link></h3>
+                <p>{c.summary}</p>
+                {c.goal_amount ? <ProgressBar raised={c.raised} goal={c.goal_amount} label={c.title} /> : null}
+                <div className="btn-row">
+                  <GiveButton to={`/donate?campaign=${c.slug}`}>Give to this appeal</GiveButton>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Sponsor() {
   return (
     <section className="section sponsor-band">
@@ -232,6 +262,7 @@ export default function Home() {
       <Intro />
       <Programmes />
       <DairyBand campaign={dairy} />
+      <MoreAppeals items={camps.data?.filter((c) => c.id !== dairy?.id)} />
       <Sponsor />
       <PhotoRibbon items={gallery.data} />
       <Stories items={stories.data} />

@@ -15,7 +15,7 @@ const NAV_GROUPS = [
   ] },
   { label: 'Our work', items: [
     { to: '/programmes', label: 'What we do', note: 'Nutrition, education, health and more' },
-    { to: '/campaigns/dairy-herd', label: 'Dairy appeal', note: 'Give a cow that feeds the children' },
+    { to: '/campaigns', label: 'Appeals', note: 'The dairy herd and our other current appeals' },
     { to: '/stories', label: 'Stories', note: 'News and stories from Kiboga' },
   ] },
   { to: '/sponsor', label: 'Sponsor a child' },

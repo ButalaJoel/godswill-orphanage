@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, Link, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, HandCoins, Megaphone, Newspaper, Images, Baby, Inbox, Mail, Settings as Cog, LogOut, ExternalLink, Menu, X, UsersRound } from 'lucide-react'
+import { LayoutDashboard, HandCoins, Megaphone, Newspaper, Images, Baby, Inbox, Mail, Settings as Cog, LogOut, ExternalLink, Menu, X, UsersRound, Eye, EyeOff } from 'lucide-react'
 import { getUser, signIn, signOut, sendPasswordReset, isDemo, listMessages } from '../lib/api.js'
 import { useDocumentTitle } from '../lib/hooks.jsx'
 import { ToastProvider } from './kit.jsx'
@@ -14,6 +14,7 @@ import '../styles/admin.css'
 function Login({ onDone }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPw, setShowPw] = useState(false)
   const [err, setErr] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
@@ -35,7 +36,15 @@ function Login({ onDone }) {
         {err && <div className="notice notice--err" role="alert">{err}</div>}
         {msg && <div className="notice notice--ok" role="status">{msg}</div>}
         <div className="field"><label htmlFor="l-email">Email</label><input id="l-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-        <div className="field"><label htmlFor="l-pw">Password</label><input id="l-pw" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+        <div className="field">
+          <label htmlFor="l-pw">Password</label>
+          <div className="pw-field">
+            <input id="l-pw" type={showPw ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" className="pw-field__eye" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? 'Hide password' : 'Show password'} aria-pressed={showPw}>
+              {showPw ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
         <button className="btn btn--lg btn--block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         {!isDemo && <button type="button" className="linkish" onClick={reset}>Forgot password</button>}
         <Link to="/" className="login__back">Back to the website</Link>
