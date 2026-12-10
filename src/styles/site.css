@@ -501,3 +501,12 @@
 .objectives li { counter-increment: obj; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; color: var(--ink); }
 .objectives li::before { content: counter(obj); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.9rem; }
 @media (max-width: 760px) { .objectives { grid-template-columns: 1fr; } }
+
+/* Cookie choice */
+.cookie { position: fixed; left: 16px; bottom: 16px; z-index: 80; max-width: 420px; padding: 18px 20px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md, 16px); box-shadow: 0 24px 48px -24px rgba(6, 47, 46, 0.45); animation: cookie-in 0.3s var(--ease, ease); }
+.cookie p { margin: 0 0 14px; font-size: 0.92rem; line-height: 1.5; }
+.cookie__btns { display: flex; gap: 10px; justify-content: flex-end; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 760px) { .cookie { left: 12px; right: 12px; bottom: 92px; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .cookie { animation: none; } }
+.foot__cookies { margin: 0 0 0 12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

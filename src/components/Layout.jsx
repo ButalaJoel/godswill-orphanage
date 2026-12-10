@@ -5,6 +5,8 @@ import { Menu, X, Heart, Phone, Mail, MapPin, MessageCircle, ChevronDown, Facebo
 import { SITE } from '../config/site.js'
 import { useSettings } from '../lib/hooks.jsx'
 import NewsletterForm from './NewsletterForm.jsx'
+import CookieBanner from './CookieBanner.jsx'
+import { GA_ID, clearConsent } from '../lib/analytics.js'
 
 // Desktop menu: pages grouped so they fit on one line. The mobile menu lists every page.
 const NAV_GROUPS = [
@@ -231,7 +233,7 @@ function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>© {year} {SITE.name}</span>
-        <span><Link to="/privacy">Privacy</Link> <Link to="/admin">Staff login</Link></span>
+        <span><Link to="/privacy">Privacy</Link>{GA_ID && <button type="button" className="foot__cookies" onClick={clearConsent}>Cookie settings</button>} <Link to="/admin">Staff login</Link></span>
       </div>
     </footer>
   )
@@ -269,6 +271,7 @@ export default function Layout() {
       <main id="main"><Outlet /></main>
       <Footer />
       <MobileGiveBar />
+      <CookieBanner />
     </>
   )
 }

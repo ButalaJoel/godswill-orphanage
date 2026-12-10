@@ -117,6 +117,8 @@ export function Privacy() {
           <p>When you donate, subscribe or contact us, we store the details you give us — such as your name, email, phone number and message — so we can thank you, send receipts and reply.</p>
           <h2>Payments</h2>
           <p>Card and PayPal payments are processed securely by PayPal. We never see or store your card details.</p>
+          <h2 id="cookies">Cookies and analytics</h2>
+          <p>With your permission, we use Google Analytics to count visits and see which pages are useful, so we can improve the site. It sets cookies and shares anonymised usage data with Google. Nothing is collected if you choose Decline, and you can change your choice any time with “Cookie settings” at the bottom of every page.</p>
           <h2>Children’s privacy</h2>
           <p>We never publish children’s surnames, exact addresses or other identifying details. Photos are shared with care and with the consent of guardians.</p>
           <h2>Your choices</h2>
