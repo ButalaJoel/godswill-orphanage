@@ -487,3 +487,6 @@
 }
 .match .match__photo { object-fit: cover; border-radius: 50%; }
 .sponsor-band__img { object-position: 62% 30%; }
+
+/* The full email address in the footer wraps instead of overflowing on narrow screens. */
+.foot__email { overflow-wrap: break-word; }

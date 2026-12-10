@@ -19,8 +19,8 @@ export const programmes = [
     title: 'Nutrition',
     icon: 'Soup',
     image: img('cooking-meals'),
-    summary: 'Balanced daily meals for children from the poorest homes in Masode, Kiboga.',
-    body: 'We run feeding programmes for children in Masode, Kiboga, Uganda. Balanced nutrition gives children from poor backgrounds the energy to learn, play and prepare for their future. Meals are cooked on site by caregivers and shared together every day.',
+    summary: 'Balanced daily meals for children from the poorest homes in Rwamata, Kiboga.',
+    body: 'We run feeding programmes for children in Rwamata, Kiboga, Uganda. Balanced nutrition gives children from poor backgrounds the energy to learn, play and prepare for their future. Meals are cooked on site by caregivers and shared together every day.',
   },
   {
     slug: 'education',
@@ -36,7 +36,7 @@ export const programmes = [
     icon: 'HeartPulse',
     image: img('feeding-little-ones'),
     summary: 'Working with local health centres so every child can see a nurse when they need one.',
-    body: 'To improve equitable access to quality health care, we have partnered with the local health centres in Masode, Kiboga District, to provide care for the children and the wider community.',
+    body: 'To improve equitable access to quality health care, we have partnered with the local health centres in Rwamata, Kiboga District, to provide care for the children and the wider community.',
   },
   {
     slug: 'women-empowerment',
