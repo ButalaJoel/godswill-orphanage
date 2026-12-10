@@ -39,7 +39,7 @@ export function SettingsProvider({ children }) {
 }
 export const useSettings = () => useContext(SettingsCtx)
 
-const DEFAULT_DESCRIPTION = 'The Legacy of Love Global Foundation is a Christian charity caring for orphans and vulnerable children in Kiboga, Uganda. Donate, sponsor a child for $38 a month or give a dairy cow.'
+const DEFAULT_DESCRIPTION = 'The Legacy of Love Global Foundation is a not-for-profit humanitarian organisation inspired by Christian values, caring for orphans, vulnerable children and families in Kiboga and Wakiso, Uganda. Donate, sponsor a child for $38 a month or give a dairy cow.'
 function setMeta(attr, key, value) {
   let m = document.head.querySelector(`meta[${attr}="${key}"]`)
   if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m) }

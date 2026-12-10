@@ -40,12 +40,11 @@ function Hero({ children }) {
 }
 
 function Facts({ children }) {
-  const years = new Date().getFullYear() - SITE.founded
   return (
     <section className="facts" aria-label="At a glance">
       <div className="wrap facts__in">
         <div className="fact"><span className="fact__n"><Counter to={children} /></span><span className="fact__l">children in our care</span></div>
-        <div className="fact"><span className="fact__n"><Counter to={years} /> years</span><span className="fact__l">serving Kiboga since {SITE.founded}</span></div>
+        <div className="fact"><span className="fact__n"><Counter to={2} /></span><span className="fact__l">districts: Kiboga and Wakiso</span></div>
         <div className="fact"><span className="fact__n">$38</span><span className="fact__l">sponsors a child for a month</span></div>
         <div className="fact"><span className="fact__n">$800</span><span className="fact__l">buys a dairy cow for the home</span></div>
       </div>
@@ -63,8 +62,8 @@ function Intro() {
         </div>
         <div className="intro__text">
           <h2>Love that shows up every day.</h2>
-          <p className="lead">We are a Christian charity founded in {SITE.founded} by {SITE.founder}, who grew up in Kiboga – Kyankwanzi, together with Ugandan children’s rights activists and professionals.</p>
-          <p>We started to answer the growing needs of children orphaned by HIV/AIDS and others living in hard circumstances. Today we protect, feed and educate them, so they can enjoy their rights and grow to their full potential.</p>
+          <p className="lead">We are a not-for-profit, non-partisan humanitarian organisation inspired by the Christian values of love, compassion, service and stewardship, led by our founder, {SITE.founder}.</p>
+          <p>We serve vulnerable children, families and communities of every faith and background. We protect, feed and educate children so they can live with dignity and grow to their full potential.</p>
           <blockquote className="pull">Giving life to those who will give love to others.</blockquote>
           <Link to="/about" className="btn btn--ghost">Read our story</Link>
         </div>
@@ -248,7 +247,7 @@ function WaysToHelp() {
 }
 
 export default function Home() {
-  useDocumentTitle(null, 'The Legacy of Love Global Foundation cares for 110 orphans and vulnerable children in Kiboga, Uganda. Donate, sponsor a child or give a dairy cow.')
+  useDocumentTitle(null, 'The Legacy of Love Global Foundation is a humanitarian organisation inspired by Christian values, caring for 110 orphans and vulnerable children in Uganda. Donate, sponsor a child or give a dairy cow.')
   const { settings } = useSettings()
   const children = settings?.children_in_care || 110
   const camps = useAsync(() => listCampaigns(), [], preloaded('campaigns'))

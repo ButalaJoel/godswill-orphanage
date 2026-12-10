@@ -189,7 +189,7 @@ function Footer() {
             <span className="brand__text"><strong>The Legacy of Love</strong><small>Global Foundation</small></span>
           </Link>
           <p className="footer-slogan">{SITE.slogan}</p>
-          <p>Caring for orphans and vulnerable children in {SITE.location}, since {SITE.founded}.</p>
+          <p>A not-for-profit humanitarian organisation inspired by Christian values, caring for vulnerable children and families in Uganda.</p>
         </div>
         <div className="footer-col">
           <h3>Explore</h3>
